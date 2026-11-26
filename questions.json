@@ -2257,5 +2257,55 @@
     "explanation": "$\\beta=(30-10)/[100(1.2-0.8)]=20/40=0.5$。再用任一子节点方程解银行持仓。",
     "note": "补充练习：依据课程知识点编写，不是原网站 quiz。",
     "supplementary": true
+  },
+  {
+    "id": "4.1.1",
+    "section": "4.1",
+    "number": 1,
+    "en": "For Brownian motion, the standard deviation of an increment over length h is h.",
+    "zh": "布朗运动长度为 h 的增量，其标准差为 h。",
+    "answer": false,
+    "explanation": "标准布朗运动从 $W_0=0$ 出发，路径连续，且对 $s<t$，$W_t-W_s\\sim N(0,t-s)$ 并独立于过去信息。增量的方差是 $t-s$，标准差是 $\\sqrt{t-s}$。",
+    "supplementary": true
+  },
+  {
+    "id": "4.2.1",
+    "section": "4.2",
+    "number": 1,
+    "en": "Every Itô process is a martingale.",
+    "zh": "每个 Itô 过程都是鞅。",
+    "answer": false,
+    "explanation": "若 $dX_t=a_t\\,dt+b_t\\,dW_t$，则 $X_t=X_0+\\int_0^t a_s\\,ds+\\int_0^t b_s\\,dW_s$。有漂移的 Itô 过程一般不自动成为鞅。",
+    "supplementary": true
+  },
+  {
+    "id": "4.3.1",
+    "section": "4.3",
+    "number": 1,
+    "en": "Itô’s formula for log stock price includes the drift correction −σ²/2.",
+    "zh": "对股票价格取对数时，Itô 公式带来 −σ²/2 的漂移修正。",
+    "answer": true,
+    "explanation": "若 $dS_t=\\mu S_tdt+\\sigma S_tdW_t$，取 $f(S)=\\log S$，得到 $d\\log S_t=(\\mu-\\sigma^2/2)dt+\\sigma dW_t$。对 $\\widetilde S_t=e^{-rt}S_t$ 用乘积法则，其漂移系数变成 $\\mu-r$。",
+    "supplementary": true
+  },
+  {
+    "id": "4.4.1",
+    "section": "4.4",
+    "number": 1,
+    "en": "The delta hedge uses V_S shares of stock.",
+    "zh": "Delta 对冲持有 V_S 股股票。",
+    "answer": true,
+    "explanation": "设期权价值 $V(t,S)$。用 $\\Delta=V_S$ 匹配股票与期权的 $dW$ 项；其余资金放在无风险资产。自融资要求 $dV=\\Delta\\,dS+r(V-\\Delta S)dt$。与 Itô 展开比较漂移，得到 $V_t+\\tfrac12\\sigma^2S^2V_{SS}+rSV_S-rV=0$；欧式看涨终值是 $(S_T-K)^+$。",
+    "supplementary": true
+  },
+  {
+    "id": "4.5.1",
+    "section": "4.5",
+    "number": 1,
+    "en": "Under Q the undiscounted stock drift in the Black–Scholes model is r.",
+    "zh": "在 Q 下，Black–Scholes 模型中未贴现股票的收益率漂移等于 r。",
+    "answer": true,
+    "explanation": "在常系数模型中设 $\\theta=(\\mu-r)/\\sigma$，取 $W_t^Q=W_t+\\theta t$。它在风险中性测度 $Q$ 下是布朗运动。把 $dW_t=dW_t^Q-\\theta dt$ 代回，股票漂移从 $\\mu$ 变成 $\\mu-\\sigma\\theta=r$。",
+    "supplementary": true
   }
 ]
