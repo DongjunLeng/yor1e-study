@@ -41,9 +41,34 @@
       "lectures": "Week 8 Practice"
     },
     {
+      "id": 9,
+      "title": "有限区间与分离变量",
+      "lectures": "Week 9 · Sections 4.1–4.2"
+    },
+    {
+      "id": 10,
+      "title": "Fourier 级数与正交性",
+      "lectures": "Week 10 · Fourier Series and Separation"
+    },
+    {
+      "id": 11,
+      "title": "源项与非齐次边界",
+      "lectures": "Week 11 · Forcing and Boundary Conditions"
+    },
+    {
       "id": "review",
       "title": "Term Test 3 · 考前复习",
       "lectures": "Practice Term Test 3"
+    },
+    {
+      "id": "final",
+      "title": "Practice Final 2026",
+      "lectures": "2026 Practice Final · 6 problems · 10 parts · 50 points"
+    },
+    {
+      "id": "past",
+      "title": "历届期末专题",
+      "lectures": "2024 · 10 parts / 2025 · 8 parts · 题型改编"
     }
   ],
   "notes": [
@@ -629,6 +654,662 @@
       "pitfall": "展开关联练习，核对假设、计算步骤和边界条件。",
       "examples": [
         "hw-test-Q4a"
+      ]
+    },
+    {
+      "week": 9,
+      "title": "热方程何时处处为正",
+      "recognize": "Solve \\(u_t=u_{xx}\\) on \\((0,\\pi)\\) with zero endpoints and initial profile \\(\\sin x+\\sin 2x\\). When is it positive throughout the interior?",
+      "method": "按频率衰减，再提出正因子",
+      "steps": [
+        "第 n 个正弦模态满足 \\(a_n'=-n^2a_n\\)，初值给 \\(a_1(0)=a_2(0)=1\\)。",
+        "故 \\(u=e^{-t}\\sin x+e^{-4t}\\sin2x=e^{-t}\\sin x(1+2e^{-3t}\\cos x)\\)。",
+        "内部 \\(\\sin x>0\\)，所以只要括号为正。括号下确界为 \\(1-2e^{-3t}\\)。当它为零时，只有边界 x=π 能取到零；当它为负时，靠近 π 的内部点也会变负。故要求 \\(1-2e^{-3t}\\ge0\\)，即 \\(e^{3t}\\ge2\\)。",
+        "\\(t\\ge\\ln(2)/3\\)，等号也成立。"
+      ],
+      "pitfall": "容易误选「只凭端点为零排除所有时间」。第 n 个正弦模态满足 \\(a_n'=-n^2a_n\\)，初值给 \\(a_1(0)=a_2(0)=1\\)。",
+      "examples": [
+        "mat311-9-1"
+      ]
+    },
+    {
+      "week": 9,
+      "title": "Neumann 零模态与均值",
+      "recognize": "For the heat equation \\(u_t=u_{xx}\\) with initial f and the wave equation \\(w_{tt}=w_{xx}\\) with initial displacement 0 and velocity f, assume Neumann zero flux on \\((0,\\pi)\\). Derive both means for general smooth compatible f. Solve for \\(f=a+2\\cos(2x)\\), then discuss boundedness and pointwise limits.",
+      "method": "积分求平均值，再算非零模态",
+      "steps": [
+        "两端导数为零，积分得 \\(\\bar u'=[u_x]_0^\\pi/\\pi=0,\\ \\bar w''=0\\)，这里撇表示时间导数。初值给一般结论 \\(\\bar u=\\bar f,\\bar w=t\\bar f\\)。题中余弦积分为 0，故 \\(\\bar f=a\\)。",
+        "余弦项系数分别解 \\(b'+4b=0,b(0)=2\\) 与 \\(d''+4d=0,d(0)=0,d'(0)=2\\)。",
+        "\\(u=a+2e^{-4t}\\cos2x\\)，\\(w=at+\\sin(2t)\\cos2x\\)。若 a 非零，线性项无界。",
+        "\\(u=a+2e^{-4t}\\cos(2x)\\)，\\(w=at+\\sin(2t)\\cos(2x)\\)。热解一致趋于 a。波解只在 a=0 时全域有界，此时仅在 \\(x=\\pi/4,3\\pi/4\\) 有时间极限。"
+      ],
+      "pitfall": "容易误选「忽略常数模态」。两端导数为零，积分得 \\(\\bar u'=[u_x]_0^\\pi/\\pi=0,\\ \\bar w''=0\\)，这里撇表示时间导数。初值给一般结论 \\(\\bar u=\\bar f,\\bar w=t\\bar f\\)。题中余弦积分为 0，故 \\(\\bar f=a\\)。",
+      "examples": [
+        "mat311-9-2"
+      ]
+    },
+    {
+      "week": 9,
+      "title": "混合边界与增长阈值",
+      "recognize": "Find the spectrum and decay threshold for \\(u_t=u_{xx}+\\beta u\\) on \\((0,L)\\) with \\(u(0,t)=u_x(L,t)=0\\). Prove positivity of the eigenvalues. Discuss the limiting profiles at the threshold and growth above it.",
+      "method": "分离变量后比较最低特征值与反应系数",
+      "steps": [
+        "代 \\(u=XT\\) 得 \\(-X''=\\lambda X,T'=(\\beta-\\lambda)T\\)。乘 X 积分，因 \\(X(0)=X'(L)=0\\)，边界项消失，\\(\\lambda\\int X^2=\\int(X')^2>0\\)。常数解只能为零。",
+        "左端要求 \\(X=\\sin kx\\) 的倍数，右端给 \\(\\cos(kL)=0\\)，故 \\(k_n=(n+1/2)\\pi/L\\)，n 从 0 起。时间因子为 \\(e^{(\\beta-k_n^2)t}\\)。 因而 \\(\\lambda_n=k_n^2\\) 且 \\(X_n=\\sin(k_nx)\\)。",
+        "全部模态衰减要求最大增长率 \\(\\beta-k_0^2<0\\)，此时有限和的绝对值被系数绝对值之和乘 \\(e^{(\\beta-k_0^2)t}\\) 控制。临界时极限为任意倍的 \\(\\sin(\\pi x/(2L))\\)。高于阈值时只取第一项，在 \\(x=L/2\\) 得 \\(e^{(\\beta-k_0^2)t}/\\sqrt{2}\\)。",
+        "每个有限和一致趋零当且仅当 \\(\\beta<\\pi^2/(4L^2)\\)。"
+      ],
+      "pitfall": "容易误选「只看最高频率决定衰减」。代 \\(u=XT\\) 得 \\(-X''=\\lambda X,T'=(\\beta-\\lambda)T\\)。乘 X 积分，因 \\(X(0)=X'(L)=0\\)，边界项消失，\\(\\lambda\\int X^2=\\int(X')^2>0\\)。常数解只能为零。",
+      "examples": [
+        "mat311-9-3"
+      ]
+    },
+    {
+      "week": 10,
+      "title": "三角形函数的正弦系数",
+      "recognize": "Find the sine series of \\(f(x)=\\min(x,L-x)\\) on \\([0,L]\\).",
+      "method": "在折点分开积分，保留两边的斜率",
+      "steps": [
+        "令 \\(k=n\\pi/L\\)，写 \\(b_n=(2/L)\\int_0^L f\\sin(kx)dx\\)。",
+        "分部积分后两端为零，中点函数值相同，边界项相消。两段斜率分别为 1、−1，剩下 \\([\\int_0^{L/2}\\cos(kx)dx-\\int_{L/2}^L\\cos(kx)dx]/k\\)。",
+        "两段相减得 \\([2\\sin(kL/2)-\\sin(kL)]/k^2\\)。乘回归一化因子，偶数项消失。",
+        "\\(f=\\sum_{n\\ge1}b_n\\sin(n\\pi x/L)\\)，\\(b_n=4L\\sin(n\\pi/2)/(n^2\\pi^2)\\)。"
+      ],
+      "pitfall": "容易误选「全区间使用同一斜率」。令 \\(k=n\\pi/L\\)，写 \\(b_n=(2/L)\\int_0^L f\\sin(kx)dx\\)。",
+      "examples": [
+        "mat311-10-1"
+      ]
+    },
+    {
+      "week": 10,
+      "title": "余弦展开与常数项",
+      "recognize": "Expand \\(\\sin(\\pi x/L)\\) in a cosine series using \\(a_0/2+\\sum a_n\\cos(n\\pi x/L)\\).",
+      "method": "先求均值，再用积化和差",
+      "steps": [
+        "令 \\(z=\\pi x/L\\)，均值 \\(\\int_0^\\pi\\sin z\\,dz/\\pi=2/\\pi\\)。",
+        "\\(2\\sin z\\cos nz=\\sin((1+n)z)+\\sin((1-n)z)\\)。奇数 n 时积分为零，n=1 时第二项恒零。",
+        "偶数 n 时两项积分为 \\(2/(1+n)\\) 与 \\(2/(1-n)\\)，相加再除以 \\(\\pi\\)。",
+        "\\(a_0=4/\\pi\\)，\\(a_{2m}=4/[\\pi(1-4m^2)]\\)，奇数项为零。"
+      ],
+      "pitfall": "容易误选「把均值直接写成 a₀」。令 \\(z=\\pi x/L\\)，均值 \\(\\int_0^\\pi\\sin z\\,dz/\\pi=2/\\pi\\)。",
+      "examples": [
+        "mat311-10-2"
+      ]
+    },
+    {
+      "week": 10,
+      "title": "Robin 边界与正交性",
+      "recognize": "On \\((0,L)\\), prove orthogonality for distinct eigenvalues of \\(-X^{\\prime\\prime}=\\lambda X\\) under the same separated homogeneous real boundary conditions. Assume at each endpoint the value and derivative coefficients are not both zero. Find the expansion coefficient of f.",
+      "method": "交叉相乘相减，将积分化为端点项",
+      "steps": [
+        "在每端，两向量 \\((X_m,X_m')\\)、\\((X_n,X_n')\\) 满足同一非平凡齐次线性约束，故行列式为零。",
+        "交叉相乘、相减、积分，得到 \\((\\lambda_m-\\lambda_n)\\int X_mX_n=[X_mX_n'-X_m'X_n]_0^L=0\\)。",
+        "特征值之差非零，内积只能为零。将展开式乘 \\(X_n\\) 再积分只剩一项。",
+        "\\(a_n=\\int_0^L fX_n\\,dx/\\int_0^L X_n^2\\,dx\\)。"
+      ],
+      "pitfall": "容易误选「默认每个基函数长度为 1」。在每端，两向量 \\((X_m,X_m')\\)、\\((X_n,X_n')\\) 满足同一非平凡齐次线性约束，故行列式为零。",
+      "examples": [
+        "mat311-10-3"
+      ]
+    },
+    {
+      "week": 10,
+      "title": "混合边界的初温投影",
+      "recognize": "Solve \\(u_t=u_{xx}\\) with \\(u(0,t)=u_x(L,t)=0\\) and \\(u(x,0)=x(2L-x)\\). Explain why zero and negative eigenvalues are excluded.",
+      "method": "半整数正弦基上投影，两次分部积分",
+      "steps": [
+        "令 \\(k_n=(n+1/2)\\pi/L\\)。左端为零，右端余弦为零，故用 \\(\\sin(k_nx)\\)，其平方积分为 \\(L/2\\)。 由分部积分，\\(\\lambda\\int_0^L X^2 dx=\\int_0^L(X^\\prime)^2dx\\)。若等于零，X 只能是常数，再用左端条件得零解。因此 \\(\\lambda_n=k_n^2>0\\)。",
+        "记 \\(f=x(2L-x)\\)。因 \\(f(0)=0,\\cos(k_nL)=0\\)，有 \\(\\int f\\sin(k_nx)=\\int f'\\cos(k_nx)/k_n\\)，积分范围均为 0 到 L。",
+        "再积一次，\\(f'(L)=0\\)、\\(f''=-2\\)，得 \\(2\\int_0^L\\sin(k_nx)dx/k_n^2=2/k_n^3\\)。再乘 \\(2/L\\)。",
+        "\\(u=\\sum_{n\\ge0}4e^{-k_n^2t}\\sin(k_nx)/(Lk_n^3)\\)。"
+      ],
+      "pitfall": "容易误选「把混合边界当双零值边界」。令 \\(k_n=(n+1/2)\\pi/L\\)。左端为零，右端余弦为零，故用 \\(\\sin(k_nx)\\)，其平方积分为 \\(L/2\\)。 由分部积分，\\(\\lambda\\int_0^L X^2 dx=\\int_0^L(X^\\prime)^2dx\\)。若等于零，X 只能是常数，再用左端条件得零解。因此 \\(\\lambda_n=k_n^2>0\\)。",
+      "examples": [
+        "mat311-10-4"
+      ]
+    },
+    {
+      "week": 10,
+      "title": "周期波与零频速度",
+      "recognize": "For an L-periodic wave of speed c, set \\(k=2\\pi/L\\). The initial data are \\(1+2\\cos kx-\\sin 2kx\\) and \\(3+\\sin kx\\). Find the eigenmodes and solution for \\(c>0\\), including the zero mode.",
+      "method": "同时保留常数、正弦和余弦",
+      "steps": [
+        "周期要求 \\(X(0)=X(L),X^\\prime(0)=X^\\prime(L)\\)，由 \\(e^{ikL}=1\\) 得 \\(k_n=2n\\pi/L\\)。特征值为 \\(k_n^2\\)，正频率有正弦与余弦两种基。特征值不可能为负，因为周期条件让分部积分的两端相消，\\(\\lambda\\int X^2=\\int(X^\\prime)^2\\ge0\\)。零频满足 \\(X=A+Bx\\)，周期性给 B=0。时间项满足二阶导为零，初值给 1+3t。",
+        "频率 k 的位移给 \\(2\\cos(kx)\\cos(ckt)\\)。为使速度系数为 1，加 \\(\\sin(kx)\\sin(ckt)/(ck)\\)。",
+        "频率 2k 初速为零，只保留余弦时间项。对结果求时间导再取 t=0 可核对。",
+        "\\(u=1+3t+2\\cos(kx)\\cos(ckt)+\\sin(kx)\\sin(ckt)/(ck)-\\sin(2kx)\\cos(2ckt)\\)。"
+      ],
+      "pitfall": "容易误选「删除零频速度」。周期要求 \\(X(0)=X(L),X^\\prime(0)=X^\\prime(L)\\)，由 \\(e^{ikL}=1\\) 得 \\(k_n=2n\\pi/L\\)。特征值为 \\(k_n^2\\)，正频率有正弦与余弦两种基。特征值不可能为负，因为周期条件让分部积分的两端相消，\\(\\lambda\\int X^2=\\int(X^\\prime)^2\\ge0\\)。零频满足 \\(X=A+Bx\\)，周期性给 B=0。时间项满足二阶导为零，初值给 1+3t。",
+      "examples": [
+        "mat311-10-5"
+      ]
+    },
+    {
+      "week": 11,
+      "title": "受迫热方程与积分因子",
+      "recognize": "Solve \\(u_t-u_{xx}=e^{-t}\\sin x+\\sin2x\\) with zero endpoints on \\((0,\\pi)\\) and initial profile \\(\\sin x\\).",
+      "method": "对两个模态分别建立一阶 ODE",
+      "steps": [
+        "设 \\(u=a\\sin x+b\\sin2x\\)，有 \\(a'+a=e^{-t},b'+4b=1\\)，初值为 1、0。",
+        "乘 \\(e^t\\) 得 \\((e^ta)'=1\\)，故 \\(a=(1+t)e^{-t}\\)。",
+        "乘 \\(e^{4t}\\) 得 \\((e^{4t}b)'=e^{4t}\\)，积分得 \\(b=(1-e^{-4t})/4\\)。",
+        "\\(u=(1+t)e^{-t}\\sin x+(1-e^{-4t})\\sin(2x)/4\\)。"
+      ],
+      "pitfall": "容易误选「把两个频率设置成同一个衰减率」。设 \\(u=a\\sin x+b\\sin2x\\)，有 \\(a'+a=e^{-t},b'+4b=1\\)，初值为 1、0。",
+      "examples": [
+        "mat311-11-1"
+      ]
+    },
+    {
+      "week": 11,
+      "title": "随时间变化的端点温度",
+      "recognize": "Solve \\(u_t=u_{xx}\\) on \\((0,\\pi)\\) with endpoint values \\(1+t^2,0\\) and initial profile \\(1-x/\\pi\\).",
+      "method": "减去插值直线，再投影新源项",
+      "steps": [
+        "取 \\(w=(1+t^2)(1-x/\\pi)\\)。则 \\(v=u-w\\) 两端和初值均为零，\\(v_t-v_{xx}=-2t(1-x/\\pi)\\)。",
+        "分部积分得 \\(\\int_0^\\pi(1-x/\\pi)\\sin(nx)dx=1/n\\)，故 \\(a_n'+n^2a_n=-4t/(\\pi n)\\)。",
+        "乘 \\(e^{n^2t}\\)，计算 \\(\\int_0^t se^{n^2s}ds=te^{n^2t}/n^2-(e^{n^2t}-1)/n^4\\)，再除以积分因子。",
+        "\\(u=w+\\sum_{n\\ge1}a_n\\sin(nx)\\)，\\(a_n=-4[n^2t-1+e^{-n^2t}]/(\\pi n^5)\\)。"
+      ],
+      "pitfall": "容易误选「减掉直线后直接当成无源方程」。取 \\(w=(1+t^2)(1-x/\\pi)\\)。则 \\(v=u-w\\) 两端和初值均为零，\\(v_t-v_{xx}=-2t(1-x/\\pi)\\)。",
+      "examples": [
+        "mat311-11-2"
+      ]
+    },
+    {
+      "week": 11,
+      "title": "端点通量改变平均值",
+      "recognize": "Solve \\(u_t=u_{xx}+\\cos2x\\) on \\((0,\\pi)\\) with \\(u_x(0,t)=0,u_x(\\pi,t)=\\pi\\) and \\(u(x,0)=x^2/2+\\cos x\\). Find the mean.",
+      "method": "减去二次多项式并保留常数模态",
+      "steps": [
+        "取 \\(w=x^2/2\\)，导数为 x。余项满足 \\(v_t=v_{xx}+1+\\cos2x\\)，初值为 \\(\\cos x\\)。",
+        "常数项从零开始且导数为 1。第一余弦项为 \\(e^{-t}\\)，第二项解 \\(b'+4b=1,b(0)=0\\)。",
+        "对原式积分得 \\(\\bar u'=[u_x(\\pi,t)-u_x(0,t)]/\\pi=1\\)，与显式解一致。",
+        "\\(u=x^2/2+t+e^{-t}\\cos x+(1-e^{-4t})\\cos(2x)/4\\)，均值为 \\(\\pi^2/6+t\\)。"
+      ],
+      "pitfall": "容易误选「默认 Neumann 条件必然守恒」。取 \\(w=x^2/2\\)，导数为 x。余项满足 \\(v_t=v_{xx}+1+\\cos2x\\)，初值为 \\(\\cos x\\)。",
+      "examples": [
+        "mat311-11-3"
+      ]
+    },
+    {
+      "week": 11,
+      "title": "受迫波动与共振",
+      "recognize": "Solve \\(u_{tt}-u_{xx}=\\sin x+\\cos(2t)\\sin(2x)\\) on \\((0,\\pi)\\) with zero endpoints and zero initial data.",
+      "method": "比较外力频率和固有频率",
+      "steps": [
+        "设 \\(u=a\\sin x+b\\sin2x\\)，得 \\(a''+a=1,b''+4b=\\cos2t\\)。",
+        "常数特解加齐次解，零初值给 \\(a=1-\\cos t\\)。",
+        "第二项共振，设 \\(b=At\\sin2t\\)，代回得 \\(4A\\cos2t=\\cos2t\\)，故 \\(A=1/4\\)，两个初值均满足。",
+        "\\(u=(1-\\cos t)\\sin x+(t/4)\\sin(2t)\\sin(2x)\\)。"
+      ],
+      "pitfall": "容易误选「只试常数倍 cos(2t)」。设 \\(u=a\\sin x+b\\sin2x\\)，得 \\(a''+a=1,b''+4b=\\cos2t\\)。",
+      "examples": [
+        "mat311-11-4"
+      ]
+    },
+    {
+      "week": 11,
+      "title": "波动方程的非零斜率",
+      "recognize": "Solve \\(u_{tt}=u_{xx}\\) on \\((0,\\pi)\\) with \\(u(0,t)=0,u_x(\\pi,t)=t^2\\) and zero initial data. Derive the eigenfunctions and give explicit coefficients.",
+      "method": "减去满足斜率的函数，再投影常值时间源",
+      "steps": [
+        "取 \\(w=xt^2\\)，则 \\(v=u-w\\) 有齐次混合边界，初值都为零，方程为 \\(v_{tt}-v_{xx}=-2x\\)。",
+        "令 \\(k_n=n+1/2\\)，n 从 0 起。分部积分得 \\(\\int_0^\\pi x\\sin(k_nx)dx=(-1)^n/k_n^2\\)。 对 \\(-X^{\\prime\\prime}=\\lambda X\\) 用左端零值与右端零斜率得 \\(X_n=\\sin(k_n x),\\lambda_n=k_n^2\\)。",
+        "投影得 \\(a_n''+k_n^2a_n=-4(-1)^n/(\\pi k_n^2)\\)。常数特解除以 \\(k_n^2\\)，再补余弦项抵消零时刻位移。",
+        "\\(u=xt^2-\\sum_{n\\ge0}4(-1)^n(1-\\cos k_nt)\\sin(k_nx)/(\\pi k_n^4)\\)。"
+      ],
+      "pitfall": "容易误选「只减去 t² 来消去斜率」。取 \\(w=xt^2\\)，则 \\(v=u-w\\) 有齐次混合边界，初值都为零，方程为 \\(v_{tt}-v_{xx}=-2x\\)。",
+      "examples": [
+        "mat311-11-5"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "热核与接点温度",
+      "recognize": "Two half-lines initially have temperatures 1 on the left and 0 on the right. For \\(u_t=ku_{xx}\\) find the heat kernel solution on the full line for k > 0 and junction temperature.",
+      "method": "用全线热核卷积，利用对称性",
+      "steps": [
+        "初值只在负半轴为 1，故 \\(u=\\int_{-\\infty}^0 S_k(x-y,t)dy\\)，其中 \\(S_k(z,t)=e^{-z^2/(4kt)}/\\sqrt{4\\pi kt}\\)。",
+        "令 \\(z=x-y\\)，\\(dy=-dz\\)，上下限从正无穷到 x。倒换次序消去负号，得 \\(\\int_x^\\infty S_k(z,t)dz\\)。",
+        "在 x=0，偶函数的正半轴积分为总积分的一半。热核总积分为 1。",
+        "\\(u(0,t)=1/2\\)，对任意正时间成立。"
+      ],
+      "pitfall": "容易误选「直接取左侧温度」。初值只在负半轴为 1，故 \\(u=\\int_{-\\infty}^0 S_k(x-y,t)dy\\)，其中 \\(S_k(z,t)=e^{-z^2/(4kt)}/\\sqrt{4\\pi kt}\\)。",
+      "examples": [
+        "mat311-final-1"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "特征线何时碰到边界",
+      "recognize": "Solve \\(u_t+2u_x+u=0\\) for \\(x\\ge0\\), all real t, with \\(u(0,t)=t^2e^{-t}\\).",
+      "method": "沿速度 2 的直线回溯，保留衰减项",
+      "steps": [
+        "经过观察点的轨迹为 \\(X(s)=x+2(s-t)\\)，令 \\(X(s)=0\\) 得 \\(s=t-x/2\\)。",
+        "沿线 \\(d u/dt=u_t+2u_x=-u\\)，故从 s 到 t 乘 \\(e^{-(t-s)}\\)。",
+        "代边界 \\(s^2e^{-s}\\)，合并指数得 \\(s^2e^{-t}\\)。边界对负时间也有定义。",
+        "\\(u=(t-x/2)^2e^{-t}\\)。"
+      ],
+      "pitfall": "容易误选「把传播时间写成 2x」。经过观察点的轨迹为 \\(X(s)=x+2(s-t)\\)，令 \\(X(s)=0\\) 得 \\(s=t-x/2\\)。",
+      "examples": [
+        "mat311-final-2"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "特征线先碰初值还是边界",
+      "recognize": "Solve \\(u_t+2u_x+u=0\\) for \\(x,t\\ge0\\) with zero initial data and \\(u(0,t)=t^2e^{-t}\\).",
+      "method": "比较回溯时间 x/2 和当前 t",
+      "steps": [
+        "令 \\(s=t-x/2\\)。若 s 非负，先到左端，取边界值 \\(s^2e^{-s}\\)。",
+        "再乘衰减 \\(e^{-x/2}\\) 得 \\(s^2e^{-t}\\)。若 s 负，先到 t=0，位置 \\(x-2t\\) 的初值为零。",
+        "在 s=0 两边函数值与一阶导数均为零，所以拼接为经典一阶解。",
+        "\\(u=(\\max(t-x/2,0))^2e^{-t}\\)。"
+      ],
+      "pitfall": "容易误选「用负时间边界填补所有初值」。令 \\(s=t-x/2\\)。若 s 非负，先到左端，取边界值 \\(s^2e^{-s}\\)。",
+      "examples": [
+        "mat311-final-3"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "自由端速度和空间斜率",
+      "recognize": "For a half-line wave with speed 1, free end, zero displacement and smooth velocity g supported inside \\((0,1)\\), find \\(u_t,u_x\\).",
+      "method": "偶延拓后对变限积分求导",
+      "steps": [
+        "令 \\(G(y)=g(\\lvert y\\rvert)\\)，写 \\(u=\\frac12\\int_{x-t}^{x+t}G(y)dy\\)。",
+        "对 t 求导时下限导数为 −1，减去下限贡献就得到加号。",
+        "对 x 求导两端导数都为 1，故相减。在 x=0 偶性保证斜率为零。",
+        "\\(u_t=[G(x+t)+G(x-t)]/2\\)，\\(u_x=[G(x+t)-G(x-t)]/2\\)。"
+      ],
+      "pitfall": "容易误选「对自由端做奇延拓」。令 \\(G(y)=g(\\lvert y\\rvert)\\)，写 \\(u=\\frac12\\int_{x-t}^{x+t}G(y)dy\\)。",
+      "examples": [
+        "mat311-final-4"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "自由端的能量通量",
+      "recognize": "Prove energy conservation for \\(v_{tt}=v_{xx}\\) on the half-line with \\(v_x(0,t)=0\\) and smooth compactly supported initial data.",
+      "method": "对能量求导并分部积分",
+      "steps": [
+        "设 \\(E=\\frac12\\int_0^\\infty(v_t^2+v_x^2)dx\\)。求导得 \\(E'=\\int(v_tv_{tt}+v_xv_{xt})dx\\)。",
+        "用 \\(v_{tt}=v_{xx}\\)，第一项变成 \\([v_tv_x]_0^\\infty-\\int v_{tx}v_xdx\\)，两个积分抵消。",
+        "有限传播使每个有限时刻足够远处的导数为零，原点 \\(v_x=0\\)，所以通量为零。",
+        "\\(E(t)=E(0)\\)。"
+      ],
+      "pitfall": "容易误选「假设自由端速度为零」。设 \\(E=\\frac12\\int_0^\\infty(v_t^2+v_x^2)dx\\)。求导得 \\(E'=\\int(v_tv_{tt}+v_xv_{xt})dx\\)。",
+      "examples": [
+        "mat311-final-5"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "两端同步升温",
+      "recognize": "Solve \\(u_t=u_{xx}\\) on \\((0,1)\\) with both endpoints equal to t and smooth initial data f vanishing at both ends.",
+      "method": "构造同时满足 PDE 和端点的特解",
+      "steps": [
+        "令 \\(w=t+p(x)\\)。要求 \\(p''=1\\)，故 \\(p=x^2/2+Ax+B\\)。端点给 \\(B=0,A=-1/2\\)。",
+        "令 \\(v=u-w\\)，则零边界、无源，初值为 \\(f(x)+x(1-x)/2\\)。",
+        "投影得到 \\(b_n=2\\int_0^1[f(y)+y(1-y)/2]\\sin(n\\pi y)dy\\)，第 n 模态按 \\(e^{-n^2\\pi^2t}\\) 衰减。",
+        "\\(u=t-x(1-x)/2+\\sum_{n\\ge1}b_ne^{-n^2\\pi^2t}\\sin(n\\pi x)\\)。"
+      ],
+      "pitfall": "容易误选「只减去 t 就设新源项为零」。令 \\(w=t+p(x)\\)。要求 \\(p''=1\\)，故 \\(p=x^2/2+Ax+B\\)。端点给 \\(B=0,A=-1/2\\)。",
+      "examples": [
+        "mat311-final-6"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "双侧最大值原理",
+      "recognize": "Two heat solutions on \\((0,1)\\) share endpoint data. The absolute initial gap is bounded by \\(\\varepsilon\\sin(\\pi x)\\). Prove the corresponding decaying bound.",
+      "method": "用最低模态分别控制误差的正负两面",
+      "steps": [
+        "记 \\(z=\\tilde u-u\\)，相减得 \\(z_t=z_{xx}\\) 且端点为零。",
+        "令 \\(b=\\varepsilon e^{-\\pi^2t}\\sin(\\pi x)\\)，它也满足热方程。初始时 z 和 −z 都不超过 b。",
+        "对 \\(z-b\\) 与 \\(-z-b\\) 分别用最大值原理。两者在初始线和两端均非正，因此内部也非正。",
+        "\\(\\lvert z\\rvert\\le\\varepsilon e^{-\\pi^2t}\\sin(\\pi x)\\)。"
+      ],
+      "pitfall": "容易误选「只证明误差上界」。记 \\(z=\\tilde u-u\\)，相减得 \\(z_t=z_{xx}\\) 且端点为零。",
+      "examples": [
+        "mat311-final-7"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "平方正弦的奇偶投影",
+      "recognize": "Find the Fourier sine coefficients of \\(\\sin^2x\\) on \\((0,\\pi)\\).",
+      "method": "先用反射排除偶数，再做积化和差",
+      "steps": [
+        "\\(b_n=(2/\\pi)\\int_0^\\pi\\sin^2x\\sin(nx)dx\\)。反射 \\(x\\mapsto\\pi-x\\)，偶数 n 时被积函数变号，故为零。",
+        "奇数 n 时用 \\(2\\sin^2x=1-\\cos2x\\)，再用 \\(2\\cos2x\\sin nx=\\sin((n+2)x)+\\sin((n-2)x)\\)。",
+        "积分得 \\(b_n=[2/n-1/(n+2)-1/(n-2)]/\\pi\\)，通分得分子 −8。",
+        "偶数项零，奇数项 \\(8/[\\pi n(4-n^2)]\\)。"
+      ],
+      "pitfall": "容易误选「在 n=2 时直接除以零」。\\(b_n=(2/\\pi)\\int_0^\\pi\\sin^2x\\sin(nx)dx\\)。反射 \\(x\\mapsto\\pi-x\\)，偶数 n 时被积函数变号，故为零。",
+      "examples": [
+        "mat311-final-8"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "共振频率上的投影为零",
+      "recognize": "Solve \\(u_{tt}-u_{xx}=\\sin^2x\\cos(2t)\\) on \\((0,\\pi)\\) with zero initial data and fixed ends.",
+      "method": "检查共振频率是否真的有源项",
+      "steps": [
+        "写 \\(u=\\sum a_n\\sin nx\\)，得 \\(a_n^{\\prime\\prime}+n^2a_n=b_n\\cos(2t)\\)。这里 \\(b_n=(2/\\pi)\\int_0^\\pi\\sin^2x\\sin(nx)dx\\)。反射 \\(x\\mapsto\\pi-x\\) 使偶数项为零；对奇数 n 降幂、积化和差后得 \\([2/n-1/(n+2)-1/(n-2)]/\\pi\\)。",
+        "当 n=2，外力投影为零，初值也为零，所以 \\(a_2=0\\)。",
+        "奇数 n 时试 \\(A\\cos2t\\)，代入得 \\((n^2-4)A=b_n\\)，再加 \\(-A\\cos nt\\) 来抵消初位移，初速度自动为零。",
+        "\\(u=\\sum_{n\\text{ odd}}b_n(\\cos2t-\\cos nt)\\sin(nx)/(n^2-4)\\)，\\(b_n=8/[\\pi n(4-n^2)]\\)。"
+      ],
+      "pitfall": "容易误选「见到 cos(2t) 就加共振增长项」。写 \\(u=\\sum a_n\\sin nx\\)，得 \\(a_n^{\\prime\\prime}+n^2a_n=b_n\\cos(2t)\\)。这里 \\(b_n=(2/\\pi)\\int_0^\\pi\\sin^2x\\sin(nx)dx\\)。反射 \\(x\\mapsto\\pi-x\\) 使偶数项为零；对奇数 n 降幂、积化和差后得 \\([2/n-1/(n+2)-1/(n-2)]/\\pi\\)。",
+      "examples": [
+        "mat311-final-9"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "单位圆内外的 PDE 分类",
+      "recognize": "Classify \\((1-x^2)v_{xx}-2xyv_{xy}+(1-y^2)v_{yy}+v_x=0\\) everywhere.",
+      "method": "按 2B 约定取混合项系数的一半",
+      "steps": [
+        "\\(A=1-x^2,B=-xy,C=1-y^2\\)。一阶项不参与分类。",
+        "\\(B^2-AC=x^2y^2-(1-x^2-y^2+x^2y^2)=x^2+y^2-1\\)。",
+        "负值对应椭圆，零对应抛物，正值对应双曲。圆上 A 和 C 不会同时为零。",
+        "单位圆内椭圆型，圆上抛物型，圆外双曲型。"
+      ],
+      "pitfall": "容易误选「用 −2xy 直接算 B²−AC」。\\(A=1-x^2,B=-xy,C=1-y^2\\)。一阶项不参与分类。",
+      "examples": [
+        "mat311-final-10"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "变速度的特征不变量",
+      "recognize": "Solve \\((1+x^2)u_x+u_y=0\\) and impose \\(u(0,y)=\\cos y\\).",
+      "method": "先将 x 的系数化为 1，沿轨迹确定常量",
+      "steps": [
+        "因 \\(1+x^2>0\\)，除后有 \\(u_x+u_y/(1+x^2)=0\\)。沿线 \\(dy/dx=1/(1+x^2)\\)。",
+        "积分得 \\(y=\\arctan x+C\\)，故 \\(u=F(y-\\arctan x)\\)。",
+        "取 x=0，任意 y 都给 \\(F(y)=\\cos y\\)。因此所有标签均有唯一取值。",
+        "\\(u=\\cos(y-\\arctan x)\\)。"
+      ],
+      "pitfall": "容易误选「把特征线斜率倒过来」。因 \\(1+x^2>0\\)，除后有 \\(u_x+u_y/(1+x^2)=0\\)。沿线 \\(dy/dx=1/(1+x^2)\\)。",
+      "examples": [
+        "mat311-past-5"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "特征线上积累非零源项",
+      "recognize": "Solve \\(u_x+yu_y=e^x\\) with \\(u(0,y)=y^2\\).",
+      "method": "先固定轨迹标签，再积分右端",
+      "steps": [
+        "沿线 \\(dy/dx=y\\) 得 \\(y=Ce^x\\)，固定标签 \\(C=ye^{-x}\\)。零轨迹也包括在内。",
+        "由链式法则 \\(du/dx=u_x+yu_y=e^x\\)。从 0 到 x 积分，增量为 \\(e^x-1\\)。",
+        "轨迹起点为 \\((0,C)\\)，故起始值是 \\(C^2\\)，将 C 换回即可。",
+        "\\(u=y^2e^{-2x}+e^x-1\\)。"
+      ],
+      "pitfall": "容易误选「沿线令 u 为常数」。沿线 \\(dy/dx=y\\) 得 \\(y=Ce^x\\)，固定标签 \\(C=ye^{-x}\\)。零轨迹也包括在内。",
+      "examples": [
+        "mat311-past-13"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "全线波动与常数初速度",
+      "recognize": "Solve the unit-speed wave equation on the line with displacement \\(\\sin x\\) and velocity 1.",
+      "method": "将初速度在依赖区间积分",
+      "steps": [
+        "d’Alembert 公式的位移项为 \\([\\sin(x+t)+\\sin(x-t)]/2\\)。",
+        "和差恒等式化为 \\(\\sin x\\cos t\\)，速度项为 \\(\\int_{x-t}^{x+t}1\\,dy/2=t\\)。",
+        "相加后求导得 \\(u_t=-\\sin x\\sin t+1\\)。取 t=0 恢复初速度 1。",
+        "\\(u=\\sin x\\cos t+t\\)。"
+      ],
+      "pitfall": "容易误选「将速度取两端的平均」。d’Alembert 公式的位移项为 \\([\\sin(x+t)+\\sin(x-t)]/2\\)。",
+      "examples": [
+        "mat311-past-14"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "从两条特征线确定锥内解",
+      "recognize": "If \\(u_{tt}=u_{xx}\\) and u vanishes on both rays \\(t=\\lvert x\\rvert\\), prove that u vanishes inside the future cone.",
+      "method": "分开追踪两个行波的自变量",
+      "steps": [
+        "写 \\(u=F(x+t)+G(x-t)\\)。右射线给 \\(F(2x)+G(0)=0\\)，故 F 在非负半轴等于 \\(-G(0)\\)。",
+        "左射线给 \\(F(0)+G(2x)=0\\)，故 G 在非正半轴等于 \\(-F(0)\\)。",
+        "在锥内 \\(x+t>0,x-t<0\\)，于是 \\(u=-G(0)-F(0)\\)，且原点条件给两者之和为零。",
+        "整个未来锥内 \\(u=0\\)。"
+      ],
+      "pitfall": "容易误选「只使用右射线推两个行波」。写 \\(u=F(x+t)+G(x-t)\\)。右射线给 \\(F(2x)+G(0)=0\\)，故 F 在非负半轴等于 \\(-G(0)\\)。",
+      "examples": [
+        "mat311-past-6"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "绝热边界下梯度能量耗散",
+      "recognize": "For \\(u_t=u_{xx}\\) on the unit interval with insulated ends, prove that \\(Q(t)=\\frac12\\int_0^1u_x^2dx\\) cannot increase.",
+      "method": "先对时间求导，再转移空间导数",
+      "steps": [
+        "求导给 \\(Q'=\\int_0^1u_xu_{xt}dx\\)。",
+        "分部积分得到 \\([u_xu_t]_0^1-\\int_0^1u_{xx}u_tdx\\)。两端绝热把边界项消掉。",
+        "利用 \\(u_{xx}=u_t\\)，剩余积分恰为负平方积分。",
+        "\\(Q'=-\\int_0^1u_t^2dx\\le0\\)。"
+      ],
+      "pitfall": "容易误选「用均值守恒推出梯度能量守恒」。求导给 \\(Q'=\\int_0^1u_xu_{xt}dx\\)。",
+      "examples": [
+        "mat311-past-7"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "热核的严格正性",
+      "recognize": "Construct a whole-line heat solution initially zero outside \\((-1,1)\\) but positive everywhere for every positive time.",
+      "method": "选择非负局部初值，用正热核卷积",
+      "steps": [
+        "取 \\(f(x)=(1-x^2)^+\\)。它连续，在两端以及外部为零，在内部严格为正。",
+        "令 \\(u=\\int_{-1}^1 e^{-(x-y)^2/(4t)}(1-y^2)dy/\\sqrt{4\\pi t}\\)。热核满足方程，且 t 趋零时恢复连续初值。",
+        "固定任意 x 与正时间，在 \\([-1/2,1/2]\\) 上初值至少为 3/4，热核有严格正的最小值，故积分为正。",
+        "该卷积对一切正时间和实数位置均严格为正。"
+      ],
+      "pitfall": "容易误选「按波速只在有限锥内传播」。取 \\(f(x)=(1-x^2)^+\\)。它连续，在两端以及外部为零，在内部严格为正。",
+      "examples": [
+        "mat311-past-8"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "指数函数的余弦级数",
+      "recognize": "Expand \\(e^x\\) on \\((0,\\pi)\\) in a Fourier cosine series and state the constant term.",
+      "method": "先求均值，利用指数乘余弦的原函数",
+      "steps": [
+        "常数项为 \\((e^\\pi-1)/\\pi\\)。其余 \\(a_n=(2/\\pi)\\int_0^\\pi e^x\\cos nx\\,dx\\)。",
+        "设原函数为 \\(e^x(A\\cos nx+B\\sin nx)\\)。求导比较系数得 \\(A+nB=1,B-nA=0\\)，故 \\(A=1/(1+n^2),B=nA\\)。",
+        "端点正弦均为零，余弦分别为 1 与 \\((-1)^n\\)。",
+        "常数项加 \\(\\sum_{n\\ge1}2[(-1)^ne^\\pi-1]\\cos(nx)/[\\pi(1+n^2)]\\)。"
+      ],
+      "pitfall": "容易误选「认为余弦展开没有常数」。常数项为 \\((e^\\pi-1)/\\pi\\)。其余 \\(a_n=(2/\\pi)\\int_0^\\pi e^x\\cos nx\\,dx\\)。",
+      "examples": [
+        "mat311-past-9"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "带线性初温的绝热杆",
+      "recognize": "Solve \\(u_t=u_{xx}\\) on \\((0,\\pi)\\) with insulated ends and initial data x. Find the limiting temperature.",
+      "method": "取平均值作为零模态，再算余弦投影",
+      "steps": [
+        "平均值为 \\(\\pi^{-1}\\int_0^\\pi xdx=\\pi/2\\)，它不随时间改变。",
+        "对正频率分部积分，\\(\\int_0^\\pi x\\cos(nx)dx=[x\\sin(nx)/n+\\cos(nx)/n^2]_0^\\pi=[(-1)^n-1]/n^2\\)。",
+        "乘 \\(2/\\pi\\) 得偶数项零、奇数项 \\(-4/(\\pi n^2)\\)。每一非零频率乘 \\(e^{-n^2t}\\)，系数绝对可和。",
+        "\\(u=\\pi/2-(4/\\pi)\\sum_{n\\text{ odd}}e^{-n^2t}\\cos(nx)/n^2\\)，极限为 \\(\\pi/2\\)。"
+      ],
+      "pitfall": "容易误选「把绝热杆的温度全部衰减到零」。平均值为 \\(\\pi^{-1}\\int_0^\\pi xdx=\\pi/2\\)，它不随时间改变。",
+      "examples": [
+        "mat311-past-10"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "周期热方程的奇源项",
+      "recognize": "Solve \\(u_t-u_{xx}=tx\\) on \\((-\\pi,\\pi)\\) with periodic boundary conditions and zero initial data.",
+      "method": "用周期正弦基投影奇函数再解一阶 ODE",
+      "steps": [
+        "对正整数 n，\\(b_n=(2/\\pi)\\int_0^\\pi x\\sin(nx)dx=2(-1)^{n+1}/n\\)。常数项和余弦项为零。",
+        "写 \\(a_n'+n^2a_n=b_nt,a_n(0)=0\\)。乘 \\(e^{n^2t}\\)，得 \\(a_n=b_ne^{-n^2t}\\int_0^t se^{n^2s}ds\\)。",
+        "分部积分得 \\(a_n=b_n[t/n^2-(1-e^{-n^2t})/n^4]\\)。在零时刻括号为零。",
+        "\\(u=\\sum_{n\\ge1}2(-1)^{n+1}(n^2t-1+e^{-n^2t})\\sin(nx)/n^5\\)。"
+      ],
+      "pitfall": "容易误选「奇函数只用余弦基」。对正整数 n，\\(b_n=(2/\\pi)\\int_0^\\pi x\\sin(nx)dx=2(-1)^{n+1}/n\\)。常数项和余弦项为零。",
+      "examples": [
+        "mat311-past-11"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "圆环中的径向解",
+      "recognize": "Find a radial harmonic function on \\(1<r<3\\) with \\(u(1)=2,u(3)=5\\).",
+      "method": "把径向 Laplace 方程写成全导数",
+      "steps": [
+        "二维径向解满足 \\(u''+u'/r=0\\)，乘 r 得 \\((ru')'=0\\)。",
+        "一次积分得 \\(ru'=A\\)，再积分得 \\(u=A\\log r+B\\)。圆环不含原点，可保留对数项。",
+        "代 r=1 得 B=2，代 r=3 得 \\(A\\log3=3\\)。",
+        "\\(u=2+3\\log r/\\log3\\)。"
+      ],
+      "pitfall": "容易误选「圆环中直接去掉对数项」。二维径向解满足 \\(u''+u'/r=0\\)，乘 r 得 \\((ru')'=0\\)。",
+      "examples": [
+        "mat311-past-1"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "沿抛物特征线求通解",
+      "recognize": "Find the general solution of \\(u_x+xu_y=1\\) and verify it.",
+      "method": "把 x 当参数，先求轨迹再积分函数值",
+      "steps": [
+        "\\(dy/dx=x\\)，从而 \\(y=x^2/2+C\\)。轨迹标签为 \\(C=y-x^2/2\\)。",
+        "沿轨迹 \\(du/dx=1\\)，得 \\(u=x+F(C)\\)。积分常数可以依赖轨迹标签。",
+        "求偏导 \\(u_x=1-xF'(C),u_y=F'(C)\\)，代回两项相消，剩 1。",
+        "\\(u=x+F(y-x^2/2)\\)，F 为任意可微函数。"
+      ],
+      "pitfall": "容易误选「把积分常数写成唯一数字」。\\(dy/dx=x\\)，从而 \\(y=x^2/2+C\\)。轨迹标签为 \\(C=y-x^2/2\\)。",
+      "examples": [
+        "mat311-past-15"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "闭合特征线上的相容性",
+      "recognize": "Can a smooth single-valued solution satisfy \\(-yu_x+xu_y=1\\) on an annulus centered at zero?",
+      "method": "沿圆走一周检查净变化",
+      "steps": [
+        "令 \\(x=R\\cos s,y=R\\sin s\\)，故 \\(x'=-y,y'=x\\)。",
+        "链式法则给 \\(du/ds=-yu_x+xu_y=1\\)，从 0 到 \\(2\\pi\\) 积分得到增量 \\(2\\pi\\)。",
+        "起点终点完全相同，单值函数之差只能是零，与积分矛盾。",
+        "不存在全局单值解。"
+      ],
+      "pitfall": "容易误选「把角度当成全圆环上的单值函数」。令 \\(x=R\\cos s,y=R\\sin s\\)，故 \\(x'=-y,y'=x\\)。",
+      "examples": [
+        "mat311-past-4"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "指数初速的传播",
+      "recognize": "Solve \\(u_{tt}=u_{xx}\\) on the line with \\(u(x,0)=\\cos x,u_t(x,0)=e^x\\).",
+      "method": "用两端平均处理位移，积分处理速度",
+      "steps": [
+        "传播速度为 1。初位移贡献 \\([\\cos(x+t)+\\cos(x-t)]/2=\\cos x\\cos t\\)。",
+        "速度贡献 \\(\\int_{x-t}^{x+t}e^y dy/2=(e^{x+t}-e^{x-t})/2\\)。",
+        "提取 \\(e^x\\) 得 \\(e^x\\sinh t\\)。该项在零时刻值为零、时间导数为 \\(e^x\\)。",
+        "\\(u=\\cos x\\cos t+e^x\\sinh t\\)。"
+      ],
+      "pitfall": "容易误选「用 cosh t 乘速度」。传播速度为 1。初位移贡献 \\([\\cos(x+t)+\\cos(x-t)]/2=\\cos x\\cos t\\)。",
+      "examples": [
+        "mat311-past-16"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "自由两端的通用波动展开",
+      "recognize": "Solve \\(u_{tt}=u_{xx}\\) with free ends on \\((0,\\pi)\\) and compatible data \\(f,g\\). Write all Fourier coefficients.",
+      "method": "按余弦展开，单独求零模态",
+      "steps": [
+        "设 \\(f_0,g_0\\) 为区间平均值。对正整数 n，\\(f_n=(2/\\pi)\\int_0^\\pi f(x)\\cos(nx)dx\\)，将 f 换成 g 得 \\(g_n\\)。",
+        "常数项满足 \\(a_0''=0\\)，由初值得 \\(f_0+g_0t\\)。",
+        "正频率 \\(a_n''+n^2a_n=0\\)，所以 \\(a_n=A\\cos nt+B\\sin nt\\)。零时刻匹配 \\(A=f_n,nB=g_n\\)。",
+        "\\(u=f_0+tg_0+\\sum_{n\\ge1}(f_n\\cos nt+g_n\\sin(nt)/n)\\cos(nx)\\)。"
+      ],
+      "pitfall": "容易误选「把 n=0 直接代入含 1/n 的项」。设 \\(f_0,g_0\\) 为区间平均值。对正整数 n，\\(f_n=(2/\\pi)\\int_0^\\pi f(x)\\cos(nx)dx\\)，将 f 换成 g 得 \\(g_n\\)。",
+      "examples": [
+        "mat311-past-17"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "反应热方程的必要与充分条件",
+      "recognize": "When does every smooth compatible initial profile decay for \\(u_t+bu=u_{xx}\\) on \\((0,\\pi)\\) with zero endpoint values?",
+      "method": "最低频率给必要条件，高频率一并估计给充分性",
+      "steps": [
+        "写成正弦级数得 \\(a_n'=-(n^2+b)a_n\\)，所以 \\(a_n(t)=a_n(0)e^{-(n^2+b)t}\\)。",
+        "选初值 \\(\\sin x\\)，得解 \\(e^{-(1+b)t}\\sin x\\)。若 \\(b\\le-1\\) 则它保持不变或增长。",
+        "当 \\(b>-1\\)，全部模态的绝对值衰减至少与 \\(e^{-(1+b)t}\\) 一样快。光滑且两端为零的初值两次分部积分得系数为 \\(O(1/n^2)\\)，可求和。",
+        "\\(b>-1\\)，临界等号排除。"
+      ],
+      "pitfall": "容易误选「用 b 大于 0 作为必要条件」。写成正弦级数得 \\(a_n'=-(n^2+b)a_n\\)，所以 \\(a_n(t)=a_n(0)e^{-(n^2+b)t}\\)。",
+      "examples": [
+        "mat311-past-18"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "平方函数正弦展开与端点贡献",
+      "recognize": "Compute the sine coefficients of \\(x^2\\) on \\((0,\\pi)\\).",
+      "method": "两次分部积分，第一次保留右端点",
+      "steps": [
+        "设 \\(I=\\int_0^\\pi x^2\\sin(nx)dx\\)，分部积分得 \\(I=-\\pi^2(-1)^n/n+(2/n)\\int_0^\\pi x\\cos(nx)dx\\)。",
+        "后一个积分为 \\([x\\sin(nx)/n+\\cos(nx)/n^2]_0^\\pi=[(-1)^n-1]/n^2\\)。",
+        "乘回 \\(2/\\pi\\)。首项是 1/n 量级，因为右端初值不为零，奇延拓有跳跃。",
+        "\\(b_n=-2\\pi(-1)^n/n+4[(-1)^n-1]/(\\pi n^3)\\)。"
+      ],
+      "pitfall": "容易误选「把右端的余弦项直接抹掉」。设 \\(I=\\int_0^\\pi x^2\\sin(nx)dx\\)，分部积分得 \\(I=-\\pi^2(-1)^n/n+(2/n)\\int_0^\\pi x\\cos(nx)dx\\)。",
+      "examples": [
+        "mat311-past-12"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "外域 Laplace 与有界性",
+      "recognize": "Find the bounded harmonic extension of \\(3+2\\cos(3\\theta)\\) to \\(r>2\\) from the circle \\(r=2\\).",
+      "method": "按角频率分离，在无穷远排除增长项",
+      "steps": [
+        "零频为 \\(A+B\\log r\\)，有界要求 B=0。",
+        "频率 3 的径向方程为 \\(r^2R''+rR'-9R=0\\)，代 \\(R=r^p\\) 得 \\(p=\\pm3\\)，舍去正幂。",
+        "在 r=2 匹配，常数为 3，且 \\(C/8=2\\)，得 C=16。",
+        "\\(u=3+16r^{-3}\\cos(3\\theta)\\)。"
+      ],
+      "pitfall": "容易误选「保留正幂，舍去负幂」。零频为 \\(A+B\\log r\\)，有界要求 B=0。",
+      "examples": [
+        "mat311-past-2"
+      ]
+    },
+    {
+      "week": "past",
+      "title": "四阶扩散与 Fourier 变换",
+      "recognize": "Solve \\(u_t=-u_{xxxx}\\) on the line with smooth compactly supported initial data f and \\(\\hat f(\\xi)=\\int_{\\mathbb R}f(x)e^{-ix\\xi}dx\\).",
+      "method": "对空间变换，保留时间 ODE",
+      "steps": [
+        "每求一次空间导数就乘 \\(i\\xi\\)，故四阶导数对应 \\((i\\xi)^4=\\xi^4\\)。",
+        "\\(\\partial_t\\hat u=-\\xi^4\\hat u\\)，积分得 \\(\\hat u=e^{-t\\xi^4}\\hat f\\)。",
+        "按题目归一化逆变换。取 t=0 可恢复初始函数。",
+        "\\(u(x,t)=\\frac1{2\\pi}\\int_{\\mathbb R} e^{ix\\xi-t\\xi^4}\\hat f(\\xi)d\\xi\\)。"
+      ],
+      "pitfall": "容易误选「用二阶扩散的平方频率」。每求一次空间导数就乘 \\(i\\xi\\)，故四阶导数对应 \\((i\\xi)^4=\\xi^4\\)。",
+      "examples": [
+        "mat311-past-3"
       ]
     }
   ],
@@ -1970,6 +2651,1195 @@
         }
       ],
       "reason": "源项不随时间变，换元后才得到固定的非负被积函数。"
+    },
+    {
+      "week": 9,
+      "id": "mat311-9-1",
+      "title": "热方程何时处处为正",
+      "source": "Practice 9 · Q1 · 分步复习",
+      "question": "Solve \\(u_t=u_{xx}\\) on \\((0,\\pi)\\) with zero endpoints and initial profile \\(\\sin x+\\sin 2x\\). When is it positive throughout the interior?",
+      "answer": "\\(t\\ge\\ln(2)/3\\)，等号也成立。",
+      "steps": [
+        "第 n 个正弦模态满足 \\(a_n'=-n^2a_n\\)，初值给 \\(a_1(0)=a_2(0)=1\\)。",
+        "故 \\(u=e^{-t}\\sin x+e^{-4t}\\sin2x=e^{-t}\\sin x(1+2e^{-3t}\\cos x)\\)。",
+        "内部 \\(\\sin x>0\\)，所以只要括号为正。括号下确界为 \\(1-2e^{-3t}\\)。当它为零时，只有边界 x=π 能取到零；当它为负时，靠近 π 的内部点也会变负。故要求 \\(1-2e^{-3t}\\ge0\\)，即 \\(e^{3t}\\ge2\\)。"
+      ],
+      "method": "按频率衰减，再提出正因子",
+      "choices": [
+        {
+          "text": "按频率衰减，再提出正因子",
+          "correct": true
+        },
+        {
+          "text": "只凭端点为零排除所有时间",
+          "correct": false
+        },
+        {
+          "text": "让两个频率都按同一速度衰减",
+          "correct": false
+        }
+      ],
+      "reason": "第 n 个正弦模态满足 \\(a_n'=-n^2a_n\\)，初值给 \\(a_1(0)=a_2(0)=1\\)。 故 \\(u=e^{-t}\\sin x+e^{-4t}\\sin2x=e^{-t}\\sin x(1+2e^{-3t}\\cos x)\\)。"
+    },
+    {
+      "week": 9,
+      "id": "mat311-9-2",
+      "title": "Neumann 零模态与均值",
+      "source": "Practice 9 · Q2 · 分步复习",
+      "question": "For the heat equation \\(u_t=u_{xx}\\) with initial f and the wave equation \\(w_{tt}=w_{xx}\\) with initial displacement 0 and velocity f, assume Neumann zero flux on \\((0,\\pi)\\). Derive both means for general smooth compatible f. Solve for \\(f=a+2\\cos(2x)\\), then discuss boundedness and pointwise limits.",
+      "answer": "\\(u=a+2e^{-4t}\\cos(2x)\\)，\\(w=at+\\sin(2t)\\cos(2x)\\)。热解一致趋于 a。波解只在 a=0 时全域有界，此时仅在 \\(x=\\pi/4,3\\pi/4\\) 有时间极限。",
+      "steps": [
+        "两端导数为零，积分得 \\(\\bar u'=[u_x]_0^\\pi/\\pi=0,\\ \\bar w''=0\\)，这里撇表示时间导数。初值给一般结论 \\(\\bar u=\\bar f,\\bar w=t\\bar f\\)。题中余弦积分为 0，故 \\(\\bar f=a\\)。",
+        "余弦项系数分别解 \\(b'+4b=0,b(0)=2\\) 与 \\(d''+4d=0,d(0)=0,d'(0)=2\\)。",
+        "\\(u=a+2e^{-4t}\\cos2x\\)，\\(w=at+\\sin(2t)\\cos2x\\)。若 a 非零，线性项无界。"
+      ],
+      "method": "积分求平均值，再算非零模态",
+      "choices": [
+        {
+          "text": "积分求平均值，再算非零模态",
+          "correct": true
+        },
+        {
+          "text": "忽略常数模态",
+          "correct": false
+        },
+        {
+          "text": "把绝热边界当成零温度",
+          "correct": false
+        }
+      ],
+      "reason": "两端导数为零，积分得 \\(\\bar u'=[u_x]_0^\\pi/\\pi=0,\\ \\bar w''=0\\)，这里撇表示时间导数。初值给一般结论 \\(\\bar u=\\bar f,\\bar w=t\\bar f\\)。题中余弦积分为 0，故 \\(\\bar f=a\\)。 余弦项系数分别解 \\(b'+4b=0,b(0)=2\\) 与 \\(d''+4d=0,d(0)=0,d'(0)=2\\)。"
+    },
+    {
+      "week": 9,
+      "id": "mat311-9-3",
+      "title": "混合边界与增长阈值",
+      "source": "Practice 9 · Q3 · 分步复习",
+      "question": "Find the spectrum and decay threshold for \\(u_t=u_{xx}+\\beta u\\) on \\((0,L)\\) with \\(u(0,t)=u_x(L,t)=0\\). Prove positivity of the eigenvalues. Discuss the limiting profiles at the threshold and growth above it.",
+      "answer": "每个有限和一致趋零当且仅当 \\(\\beta<\\pi^2/(4L^2)\\)。",
+      "steps": [
+        "代 \\(u=XT\\) 得 \\(-X''=\\lambda X,T'=(\\beta-\\lambda)T\\)。乘 X 积分，因 \\(X(0)=X'(L)=0\\)，边界项消失，\\(\\lambda\\int X^2=\\int(X')^2>0\\)。常数解只能为零。",
+        "左端要求 \\(X=\\sin kx\\) 的倍数，右端给 \\(\\cos(kL)=0\\)，故 \\(k_n=(n+1/2)\\pi/L\\)，n 从 0 起。时间因子为 \\(e^{(\\beta-k_n^2)t}\\)。 因而 \\(\\lambda_n=k_n^2\\) 且 \\(X_n=\\sin(k_nx)\\)。",
+        "全部模态衰减要求最大增长率 \\(\\beta-k_0^2<0\\)，此时有限和的绝对值被系数绝对值之和乘 \\(e^{(\\beta-k_0^2)t}\\) 控制。临界时极限为任意倍的 \\(\\sin(\\pi x/(2L))\\)。高于阈值时只取第一项，在 \\(x=L/2\\) 得 \\(e^{(\\beta-k_0^2)t}/\\sqrt{2}\\)。"
+      ],
+      "method": "分离变量后比较最低特征值与反应系数",
+      "choices": [
+        {
+          "text": "分离变量后比较最低特征值与反应系数",
+          "correct": true
+        },
+        {
+          "text": "只看最高频率决定衰减",
+          "correct": false
+        },
+        {
+          "text": "使用两端固定的整数频率",
+          "correct": false
+        }
+      ],
+      "reason": "代 \\(u=XT\\) 得 \\(-X''=\\lambda X,T'=(\\beta-\\lambda)T\\)。乘 X 积分，因 \\(X(0)=X'(L)=0\\)，边界项消失，\\(\\lambda\\int X^2=\\int(X')^2>0\\)。常数解只能为零。 左端要求 \\(X=\\sin kx\\) 的倍数，右端给 \\(\\cos(kL)=0\\)，故 \\(k_n=(n+1/2)\\pi/L\\)，n 从 0 起。时间因子为 \\(e^{(\\beta-k_n^2)t}\\)。 因而 \\(\\lambda_n=k_n^2\\) 且 \\(X_n=\\sin(k_nx)\\)。"
+    },
+    {
+      "week": 10,
+      "id": "mat311-10-1",
+      "title": "三角形函数的正弦系数",
+      "source": "Practice 10 · Q1 · 分步复习",
+      "question": "Find the sine series of \\(f(x)=\\min(x,L-x)\\) on \\([0,L]\\).",
+      "answer": "\\(f=\\sum_{n\\ge1}b_n\\sin(n\\pi x/L)\\)，\\(b_n=4L\\sin(n\\pi/2)/(n^2\\pi^2)\\)。",
+      "steps": [
+        "令 \\(k=n\\pi/L\\)，写 \\(b_n=(2/L)\\int_0^L f\\sin(kx)dx\\)。",
+        "分部积分后两端为零，中点函数值相同，边界项相消。两段斜率分别为 1、−1，剩下 \\([\\int_0^{L/2}\\cos(kx)dx-\\int_{L/2}^L\\cos(kx)dx]/k\\)。",
+        "两段相减得 \\([2\\sin(kL/2)-\\sin(kL)]/k^2\\)。乘回归一化因子，偶数项消失。"
+      ],
+      "method": "在折点分开积分，保留两边的斜率",
+      "choices": [
+        {
+          "text": "在折点分开积分，保留两边的斜率",
+          "correct": true
+        },
+        {
+          "text": "全区间使用同一斜率",
+          "correct": false
+        },
+        {
+          "text": "直接丢掉全部奇数项",
+          "correct": false
+        }
+      ],
+      "reason": "令 \\(k=n\\pi/L\\)，写 \\(b_n=(2/L)\\int_0^L f\\sin(kx)dx\\)。 分部积分后两端为零，中点函数值相同，边界项相消。两段斜率分别为 1、−1，剩下 \\([\\int_0^{L/2}\\cos(kx)dx-\\int_{L/2}^L\\cos(kx)dx]/k\\)。"
+    },
+    {
+      "week": 10,
+      "id": "mat311-10-2",
+      "title": "余弦展开与常数项",
+      "source": "Practice 10 · Q2 · 分步复习",
+      "question": "Expand \\(\\sin(\\pi x/L)\\) in a cosine series using \\(a_0/2+\\sum a_n\\cos(n\\pi x/L)\\).",
+      "answer": "\\(a_0=4/\\pi\\)，\\(a_{2m}=4/[\\pi(1-4m^2)]\\)，奇数项为零。",
+      "steps": [
+        "令 \\(z=\\pi x/L\\)，均值 \\(\\int_0^\\pi\\sin z\\,dz/\\pi=2/\\pi\\)。",
+        "\\(2\\sin z\\cos nz=\\sin((1+n)z)+\\sin((1-n)z)\\)。奇数 n 时积分为零，n=1 时第二项恒零。",
+        "偶数 n 时两项积分为 \\(2/(1+n)\\) 与 \\(2/(1-n)\\)，相加再除以 \\(\\pi\\)。"
+      ],
+      "method": "先求均值，再用积化和差",
+      "choices": [
+        {
+          "text": "先求均值，再用积化和差",
+          "correct": true
+        },
+        {
+          "text": "把均值直接写成 a₀",
+          "correct": false
+        },
+        {
+          "text": "直接套正弦基正交性",
+          "correct": false
+        }
+      ],
+      "reason": "令 \\(z=\\pi x/L\\)，均值 \\(\\int_0^\\pi\\sin z\\,dz/\\pi=2/\\pi\\)。 \\(2\\sin z\\cos nz=\\sin((1+n)z)+\\sin((1-n)z)\\)。奇数 n 时积分为零，n=1 时第二项恒零。"
+    },
+    {
+      "week": 10,
+      "id": "mat311-10-3",
+      "title": "Robin 边界与正交性",
+      "source": "Practice 10 · Q3 · 分步复习",
+      "question": "On \\((0,L)\\), prove orthogonality for distinct eigenvalues of \\(-X^{\\prime\\prime}=\\lambda X\\) under the same separated homogeneous real boundary conditions. Assume at each endpoint the value and derivative coefficients are not both zero. Find the expansion coefficient of f.",
+      "answer": "\\(a_n=\\int_0^L fX_n\\,dx/\\int_0^L X_n^2\\,dx\\)。",
+      "steps": [
+        "在每端，两向量 \\((X_m,X_m')\\)、\\((X_n,X_n')\\) 满足同一非平凡齐次线性约束，故行列式为零。",
+        "交叉相乘、相减、积分，得到 \\((\\lambda_m-\\lambda_n)\\int X_mX_n=[X_mX_n'-X_m'X_n]_0^L=0\\)。",
+        "特征值之差非零，内积只能为零。将展开式乘 \\(X_n\\) 再积分只剩一项。"
+      ],
+      "method": "交叉相乘相减，将积分化为端点项",
+      "choices": [
+        {
+          "text": "交叉相乘相减，将积分化为端点项",
+          "correct": true
+        },
+        {
+          "text": "默认每个基函数长度为 1",
+          "correct": false
+        },
+        {
+          "text": "要求函数值和导数同时为零",
+          "correct": false
+        }
+      ],
+      "reason": "在每端，两向量 \\((X_m,X_m')\\)、\\((X_n,X_n')\\) 满足同一非平凡齐次线性约束，故行列式为零。 交叉相乘、相减、积分，得到 \\((\\lambda_m-\\lambda_n)\\int X_mX_n=[X_mX_n'-X_m'X_n]_0^L=0\\)。"
+    },
+    {
+      "week": 10,
+      "id": "mat311-10-4",
+      "title": "混合边界的初温投影",
+      "source": "Practice 10 · Q4 · 分步复习",
+      "question": "Solve \\(u_t=u_{xx}\\) with \\(u(0,t)=u_x(L,t)=0\\) and \\(u(x,0)=x(2L-x)\\). Explain why zero and negative eigenvalues are excluded.",
+      "answer": "\\(u=\\sum_{n\\ge0}4e^{-k_n^2t}\\sin(k_nx)/(Lk_n^3)\\)。",
+      "steps": [
+        "令 \\(k_n=(n+1/2)\\pi/L\\)。左端为零，右端余弦为零，故用 \\(\\sin(k_nx)\\)，其平方积分为 \\(L/2\\)。 由分部积分，\\(\\lambda\\int_0^L X^2 dx=\\int_0^L(X^\\prime)^2dx\\)。若等于零，X 只能是常数，再用左端条件得零解。因此 \\(\\lambda_n=k_n^2>0\\)。",
+        "记 \\(f=x(2L-x)\\)。因 \\(f(0)=0,\\cos(k_nL)=0\\)，有 \\(\\int f\\sin(k_nx)=\\int f'\\cos(k_nx)/k_n\\)，积分范围均为 0 到 L。",
+        "再积一次，\\(f'(L)=0\\)、\\(f''=-2\\)，得 \\(2\\int_0^L\\sin(k_nx)dx/k_n^2=2/k_n^3\\)。再乘 \\(2/L\\)。"
+      ],
+      "method": "半整数正弦基上投影，两次分部积分",
+      "choices": [
+        {
+          "text": "半整数正弦基上投影，两次分部积分",
+          "correct": true
+        },
+        {
+          "text": "把混合边界当双零值边界",
+          "correct": false
+        },
+        {
+          "text": "给热模态配余弦时间项",
+          "correct": false
+        }
+      ],
+      "reason": "令 \\(k_n=(n+1/2)\\pi/L\\)。左端为零，右端余弦为零，故用 \\(\\sin(k_nx)\\)，其平方积分为 \\(L/2\\)。 由分部积分，\\(\\lambda\\int_0^L X^2 dx=\\int_0^L(X^\\prime)^2dx\\)。若等于零，X 只能是常数，再用左端条件得零解。因此 \\(\\lambda_n=k_n^2>0\\)。 记 \\(f=x(2L-x)\\)。因 \\(f(0)=0,\\cos(k_nL)=0\\)，有 \\(\\int f\\sin(k_nx)=\\int f'\\cos(k_nx)/k_n\\)，积分范围均为 0 到 L。"
+    },
+    {
+      "week": 10,
+      "id": "mat311-10-5",
+      "title": "周期波与零频速度",
+      "source": "Practice 10 · Q5 · 分步复习",
+      "question": "For an L-periodic wave of speed c, set \\(k=2\\pi/L\\). The initial data are \\(1+2\\cos kx-\\sin 2kx\\) and \\(3+\\sin kx\\). Find the eigenmodes and solution for \\(c>0\\), including the zero mode.",
+      "answer": "\\(u=1+3t+2\\cos(kx)\\cos(ckt)+\\sin(kx)\\sin(ckt)/(ck)-\\sin(2kx)\\cos(2ckt)\\)。",
+      "steps": [
+        "周期要求 \\(X(0)=X(L),X^\\prime(0)=X^\\prime(L)\\)，由 \\(e^{ikL}=1\\) 得 \\(k_n=2n\\pi/L\\)。特征值为 \\(k_n^2\\)，正频率有正弦与余弦两种基。特征值不可能为负，因为周期条件让分部积分的两端相消，\\(\\lambda\\int X^2=\\int(X^\\prime)^2\\ge0\\)。零频满足 \\(X=A+Bx\\)，周期性给 B=0。时间项满足二阶导为零，初值给 1+3t。",
+        "频率 k 的位移给 \\(2\\cos(kx)\\cos(ckt)\\)。为使速度系数为 1，加 \\(\\sin(kx)\\sin(ckt)/(ck)\\)。",
+        "频率 2k 初速为零，只保留余弦时间项。对结果求时间导再取 t=0 可核对。"
+      ],
+      "method": "同时保留常数、正弦和余弦",
+      "choices": [
+        {
+          "text": "同时保留常数、正弦和余弦",
+          "correct": true
+        },
+        {
+          "text": "删除零频速度",
+          "correct": false
+        },
+        {
+          "text": "把周期基的基本频率设为 π/L",
+          "correct": false
+        }
+      ],
+      "reason": "周期要求 \\(X(0)=X(L),X^\\prime(0)=X^\\prime(L)\\)，由 \\(e^{ikL}=1\\) 得 \\(k_n=2n\\pi/L\\)。特征值为 \\(k_n^2\\)，正频率有正弦与余弦两种基。特征值不可能为负，因为周期条件让分部积分的两端相消，\\(\\lambda\\int X^2=\\int(X^\\prime)^2\\ge0\\)。零频满足 \\(X=A+Bx\\)，周期性给 B=0。时间项满足二阶导为零，初值给 1+3t。 频率 k 的位移给 \\(2\\cos(kx)\\cos(ckt)\\)。为使速度系数为 1，加 \\(\\sin(kx)\\sin(ckt)/(ck)\\)。"
+    },
+    {
+      "week": 11,
+      "id": "mat311-11-1",
+      "title": "受迫热方程与积分因子",
+      "source": "Practice 11 · Q1 · 分步复习",
+      "question": "Solve \\(u_t-u_{xx}=e^{-t}\\sin x+\\sin2x\\) with zero endpoints on \\((0,\\pi)\\) and initial profile \\(\\sin x\\).",
+      "answer": "\\(u=(1+t)e^{-t}\\sin x+(1-e^{-4t})\\sin(2x)/4\\)。",
+      "steps": [
+        "设 \\(u=a\\sin x+b\\sin2x\\)，有 \\(a'+a=e^{-t},b'+4b=1\\)，初值为 1、0。",
+        "乘 \\(e^t\\) 得 \\((e^ta)'=1\\)，故 \\(a=(1+t)e^{-t}\\)。",
+        "乘 \\(e^{4t}\\) 得 \\((e^{4t}b)'=e^{4t}\\)，积分得 \\(b=(1-e^{-4t})/4\\)。"
+      ],
+      "method": "对两个模态分别建立一阶 ODE",
+      "choices": [
+        {
+          "text": "对两个模态分别建立一阶 ODE",
+          "correct": true
+        },
+        {
+          "text": "把两个频率设置成同一个衰减率",
+          "correct": false
+        },
+        {
+          "text": "把时间方程设成二阶振子",
+          "correct": false
+        }
+      ],
+      "reason": "设 \\(u=a\\sin x+b\\sin2x\\)，有 \\(a'+a=e^{-t},b'+4b=1\\)，初值为 1、0。 乘 \\(e^t\\) 得 \\((e^ta)'=1\\)，故 \\(a=(1+t)e^{-t}\\)。"
+    },
+    {
+      "week": 11,
+      "id": "mat311-11-2",
+      "title": "随时间变化的端点温度",
+      "source": "Practice 11 · Q2 · 分步复习",
+      "question": "Solve \\(u_t=u_{xx}\\) on \\((0,\\pi)\\) with endpoint values \\(1+t^2,0\\) and initial profile \\(1-x/\\pi\\).",
+      "answer": "\\(u=w+\\sum_{n\\ge1}a_n\\sin(nx)\\)，\\(a_n=-4[n^2t-1+e^{-n^2t}]/(\\pi n^5)\\)。",
+      "steps": [
+        "取 \\(w=(1+t^2)(1-x/\\pi)\\)。则 \\(v=u-w\\) 两端和初值均为零，\\(v_t-v_{xx}=-2t(1-x/\\pi)\\)。",
+        "分部积分得 \\(\\int_0^\\pi(1-x/\\pi)\\sin(nx)dx=1/n\\)，故 \\(a_n'+n^2a_n=-4t/(\\pi n)\\)。",
+        "乘 \\(e^{n^2t}\\)，计算 \\(\\int_0^t se^{n^2s}ds=te^{n^2t}/n^2-(e^{n^2t}-1)/n^4\\)，再除以积分因子。"
+      ],
+      "method": "减去插值直线，再投影新源项",
+      "choices": [
+        {
+          "text": "减去插值直线，再投影新源项",
+          "correct": true
+        },
+        {
+          "text": "减掉直线后直接当成无源方程",
+          "correct": false
+        },
+        {
+          "text": "用余弦基满足两端零值",
+          "correct": false
+        }
+      ],
+      "reason": "取 \\(w=(1+t^2)(1-x/\\pi)\\)。则 \\(v=u-w\\) 两端和初值均为零，\\(v_t-v_{xx}=-2t(1-x/\\pi)\\)。 分部积分得 \\(\\int_0^\\pi(1-x/\\pi)\\sin(nx)dx=1/n\\)，故 \\(a_n'+n^2a_n=-4t/(\\pi n)\\)。"
+    },
+    {
+      "week": 11,
+      "id": "mat311-11-3",
+      "title": "端点通量改变平均值",
+      "source": "Practice 11 · Q3 · 分步复习",
+      "question": "Solve \\(u_t=u_{xx}+\\cos2x\\) on \\((0,\\pi)\\) with \\(u_x(0,t)=0,u_x(\\pi,t)=\\pi\\) and \\(u(x,0)=x^2/2+\\cos x\\). Find the mean.",
+      "answer": "\\(u=x^2/2+t+e^{-t}\\cos x+(1-e^{-4t})\\cos(2x)/4\\)，均值为 \\(\\pi^2/6+t\\)。",
+      "steps": [
+        "取 \\(w=x^2/2\\)，导数为 x。余项满足 \\(v_t=v_{xx}+1+\\cos2x\\)，初值为 \\(\\cos x\\)。",
+        "常数项从零开始且导数为 1。第一余弦项为 \\(e^{-t}\\)，第二项解 \\(b'+4b=1,b(0)=0\\)。",
+        "对原式积分得 \\(\\bar u'=[u_x(\\pi,t)-u_x(0,t)]/\\pi=1\\)，与显式解一致。"
+      ],
+      "method": "减去二次多项式并保留常数模态",
+      "choices": [
+        {
+          "text": "减去二次多项式并保留常数模态",
+          "correct": true
+        },
+        {
+          "text": "默认 Neumann 条件必然守恒",
+          "correct": false
+        },
+        {
+          "text": "把斜率当成温度",
+          "correct": false
+        }
+      ],
+      "reason": "取 \\(w=x^2/2\\)，导数为 x。余项满足 \\(v_t=v_{xx}+1+\\cos2x\\)，初值为 \\(\\cos x\\)。 常数项从零开始且导数为 1。第一余弦项为 \\(e^{-t}\\)，第二项解 \\(b'+4b=1,b(0)=0\\)。"
+    },
+    {
+      "week": 11,
+      "id": "mat311-11-4",
+      "title": "受迫波动与共振",
+      "source": "Practice 11 · Q4 · 分步复习",
+      "question": "Solve \\(u_{tt}-u_{xx}=\\sin x+\\cos(2t)\\sin(2x)\\) on \\((0,\\pi)\\) with zero endpoints and zero initial data.",
+      "answer": "\\(u=(1-\\cos t)\\sin x+(t/4)\\sin(2t)\\sin(2x)\\)。",
+      "steps": [
+        "设 \\(u=a\\sin x+b\\sin2x\\)，得 \\(a''+a=1,b''+4b=\\cos2t\\)。",
+        "常数特解加齐次解，零初值给 \\(a=1-\\cos t\\)。",
+        "第二项共振，设 \\(b=At\\sin2t\\)，代回得 \\(4A\\cos2t=\\cos2t\\)，故 \\(A=1/4\\)，两个初值均满足。"
+      ],
+      "method": "比较外力频率和固有频率",
+      "choices": [
+        {
+          "text": "比较外力频率和固有频率",
+          "correct": true
+        },
+        {
+          "text": "只试常数倍 cos(2t)",
+          "correct": false
+        },
+        {
+          "text": "用热方程的一阶时间方程",
+          "correct": false
+        }
+      ],
+      "reason": "设 \\(u=a\\sin x+b\\sin2x\\)，得 \\(a''+a=1,b''+4b=\\cos2t\\)。 常数特解加齐次解，零初值给 \\(a=1-\\cos t\\)。"
+    },
+    {
+      "week": 11,
+      "id": "mat311-11-5",
+      "title": "波动方程的非零斜率",
+      "source": "Practice 11 · Q5 · 分步复习",
+      "question": "Solve \\(u_{tt}=u_{xx}\\) on \\((0,\\pi)\\) with \\(u(0,t)=0,u_x(\\pi,t)=t^2\\) and zero initial data. Derive the eigenfunctions and give explicit coefficients.",
+      "answer": "\\(u=xt^2-\\sum_{n\\ge0}4(-1)^n(1-\\cos k_nt)\\sin(k_nx)/(\\pi k_n^4)\\)。",
+      "steps": [
+        "取 \\(w=xt^2\\)，则 \\(v=u-w\\) 有齐次混合边界，初值都为零，方程为 \\(v_{tt}-v_{xx}=-2x\\)。",
+        "令 \\(k_n=n+1/2\\)，n 从 0 起。分部积分得 \\(\\int_0^\\pi x\\sin(k_nx)dx=(-1)^n/k_n^2\\)。 对 \\(-X^{\\prime\\prime}=\\lambda X\\) 用左端零值与右端零斜率得 \\(X_n=\\sin(k_n x),\\lambda_n=k_n^2\\)。",
+        "投影得 \\(a_n''+k_n^2a_n=-4(-1)^n/(\\pi k_n^2)\\)。常数特解除以 \\(k_n^2\\)，再补余弦项抵消零时刻位移。"
+      ],
+      "method": "减去满足斜率的函数，再投影常值时间源",
+      "choices": [
+        {
+          "text": "减去满足斜率的函数，再投影常值时间源",
+          "correct": true
+        },
+        {
+          "text": "只减去 t² 来消去斜率",
+          "correct": false
+        },
+        {
+          "text": "直接用整数正弦基",
+          "correct": false
+        }
+      ],
+      "reason": "取 \\(w=xt^2\\)，则 \\(v=u-w\\) 有齐次混合边界，初值都为零，方程为 \\(v_{tt}-v_{xx}=-2x\\)。 令 \\(k_n=n+1/2\\)，n 从 0 起。分部积分得 \\(\\int_0^\\pi x\\sin(k_nx)dx=(-1)^n/k_n^2\\)。 对 \\(-X^{\\prime\\prime}=\\lambda X\\) 用左端零值与右端零斜率得 \\(X_n=\\sin(k_n x),\\lambda_n=k_n^2\\)。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-1",
+      "title": "热核与接点温度",
+      "source": "2026 Practice Final · Q1 · 分步复习",
+      "question": "Two half-lines initially have temperatures 1 on the left and 0 on the right. For \\(u_t=ku_{xx}\\) find the heat kernel solution on the full line for k > 0 and junction temperature.",
+      "answer": "\\(u(0,t)=1/2\\)，对任意正时间成立。",
+      "steps": [
+        "初值只在负半轴为 1，故 \\(u=\\int_{-\\infty}^0 S_k(x-y,t)dy\\)，其中 \\(S_k(z,t)=e^{-z^2/(4kt)}/\\sqrt{4\\pi kt}\\)。",
+        "令 \\(z=x-y\\)，\\(dy=-dz\\)，上下限从正无穷到 x。倒换次序消去负号，得 \\(\\int_x^\\infty S_k(z,t)dz\\)。",
+        "在 x=0，偶函数的正半轴积分为总积分的一半。热核总积分为 1。"
+      ],
+      "method": "用全线热核卷积，利用对称性",
+      "choices": [
+        {
+          "text": "用全线热核卷积，利用对称性",
+          "correct": true
+        },
+        {
+          "text": "直接取左侧温度",
+          "correct": false
+        },
+        {
+          "text": "使用有限传播波锥",
+          "correct": false
+        }
+      ],
+      "reason": "初值只在负半轴为 1，故 \\(u=\\int_{-\\infty}^0 S_k(x-y,t)dy\\)，其中 \\(S_k(z,t)=e^{-z^2/(4kt)}/\\sqrt{4\\pi kt}\\)。 令 \\(z=x-y\\)，\\(dy=-dz\\)，上下限从正无穷到 x。倒换次序消去负号，得 \\(\\int_x^\\infty S_k(z,t)dz\\)。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-2",
+      "title": "特征线何时碰到边界",
+      "source": "2026 Practice Final · Q2a · 分步复习",
+      "question": "Solve \\(u_t+2u_x+u=0\\) for \\(x\\ge0\\), all real t, with \\(u(0,t)=t^2e^{-t}\\).",
+      "answer": "\\(u=(t-x/2)^2e^{-t}\\)。",
+      "steps": [
+        "经过观察点的轨迹为 \\(X(s)=x+2(s-t)\\)，令 \\(X(s)=0\\) 得 \\(s=t-x/2\\)。",
+        "沿线 \\(d u/dt=u_t+2u_x=-u\\)，故从 s 到 t 乘 \\(e^{-(t-s)}\\)。",
+        "代边界 \\(s^2e^{-s}\\)，合并指数得 \\(s^2e^{-t}\\)。边界对负时间也有定义。"
+      ],
+      "method": "沿速度 2 的直线回溯，保留衰减项",
+      "choices": [
+        {
+          "text": "沿速度 2 的直线回溯，保留衰减项",
+          "correct": true
+        },
+        {
+          "text": "把传播时间写成 2x",
+          "correct": false
+        },
+        {
+          "text": "直接沿线保持 u 不变",
+          "correct": false
+        }
+      ],
+      "reason": "经过观察点的轨迹为 \\(X(s)=x+2(s-t)\\)，令 \\(X(s)=0\\) 得 \\(s=t-x/2\\)。 沿线 \\(d u/dt=u_t+2u_x=-u\\)，故从 s 到 t 乘 \\(e^{-(t-s)}\\)。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-3",
+      "title": "特征线先碰初值还是边界",
+      "source": "2026 Practice Final · Q2b · 分步复习",
+      "question": "Solve \\(u_t+2u_x+u=0\\) for \\(x,t\\ge0\\) with zero initial data and \\(u(0,t)=t^2e^{-t}\\).",
+      "answer": "\\(u=(\\max(t-x/2,0))^2e^{-t}\\)。",
+      "steps": [
+        "令 \\(s=t-x/2\\)。若 s 非负，先到左端，取边界值 \\(s^2e^{-s}\\)。",
+        "再乘衰减 \\(e^{-x/2}\\) 得 \\(s^2e^{-t}\\)。若 s 负，先到 t=0，位置 \\(x-2t\\) 的初值为零。",
+        "在 s=0 两边函数值与一阶导数均为零，所以拼接为经典一阶解。"
+      ],
+      "method": "比较回溯时间 x/2 和当前 t",
+      "choices": [
+        {
+          "text": "比较回溯时间 x/2 和当前 t",
+          "correct": true
+        },
+        {
+          "text": "用负时间边界填补所有初值",
+          "correct": false
+        },
+        {
+          "text": "取两种数据的算术平均",
+          "correct": false
+        }
+      ],
+      "reason": "令 \\(s=t-x/2\\)。若 s 非负，先到左端，取边界值 \\(s^2e^{-s}\\)。 再乘衰减 \\(e^{-x/2}\\) 得 \\(s^2e^{-t}\\)。若 s 负，先到 t=0，位置 \\(x-2t\\) 的初值为零。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-4",
+      "title": "自由端速度和空间斜率",
+      "source": "2026 Practice Final · Q3a · 分步复习",
+      "question": "For a half-line wave with speed 1, free end, zero displacement and smooth velocity g supported inside \\((0,1)\\), find \\(u_t,u_x\\).",
+      "answer": "\\(u_t=[G(x+t)+G(x-t)]/2\\)，\\(u_x=[G(x+t)-G(x-t)]/2\\)。",
+      "steps": [
+        "令 \\(G(y)=g(\\lvert y\\rvert)\\)，写 \\(u=\\frac12\\int_{x-t}^{x+t}G(y)dy\\)。",
+        "对 t 求导时下限导数为 −1，减去下限贡献就得到加号。",
+        "对 x 求导两端导数都为 1，故相减。在 x=0 偶性保证斜率为零。"
+      ],
+      "method": "偶延拓后对变限积分求导",
+      "choices": [
+        {
+          "text": "偶延拓后对变限积分求导",
+          "correct": true
+        },
+        {
+          "text": "对自由端做奇延拓",
+          "correct": false
+        },
+        {
+          "text": "将上下限的时间导数都取 1",
+          "correct": false
+        }
+      ],
+      "reason": "令 \\(G(y)=g(\\lvert y\\rvert)\\)，写 \\(u=\\frac12\\int_{x-t}^{x+t}G(y)dy\\)。 对 t 求导时下限导数为 −1，减去下限贡献就得到加号。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-5",
+      "title": "自由端的能量通量",
+      "source": "2026 Practice Final · Q3b · 分步复习",
+      "question": "Prove energy conservation for \\(v_{tt}=v_{xx}\\) on the half-line with \\(v_x(0,t)=0\\) and smooth compactly supported initial data.",
+      "answer": "\\(E(t)=E(0)\\)。",
+      "steps": [
+        "设 \\(E=\\frac12\\int_0^\\infty(v_t^2+v_x^2)dx\\)。求导得 \\(E'=\\int(v_tv_{tt}+v_xv_{xt})dx\\)。",
+        "用 \\(v_{tt}=v_{xx}\\)，第一项变成 \\([v_tv_x]_0^\\infty-\\int v_{tx}v_xdx\\)，两个积分抵消。",
+        "有限传播使每个有限时刻足够远处的导数为零，原点 \\(v_x=0\\)，所以通量为零。"
+      ],
+      "method": "对能量求导并分部积分",
+      "choices": [
+        {
+          "text": "对能量求导并分部积分",
+          "correct": true
+        },
+        {
+          "text": "假设自由端速度为零",
+          "correct": false
+        },
+        {
+          "text": "认为紧支撑意味着总能量为零",
+          "correct": false
+        }
+      ],
+      "reason": "设 \\(E=\\frac12\\int_0^\\infty(v_t^2+v_x^2)dx\\)。求导得 \\(E'=\\int(v_tv_{tt}+v_xv_{xt})dx\\)。 用 \\(v_{tt}=v_{xx}\\)，第一项变成 \\([v_tv_x]_0^\\infty-\\int v_{tx}v_xdx\\)，两个积分抵消。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-6",
+      "title": "两端同步升温",
+      "source": "2026 Practice Final · Q4a · 分步复习",
+      "question": "Solve \\(u_t=u_{xx}\\) on \\((0,1)\\) with both endpoints equal to t and smooth initial data f vanishing at both ends.",
+      "answer": "\\(u=t-x(1-x)/2+\\sum_{n\\ge1}b_ne^{-n^2\\pi^2t}\\sin(n\\pi x)\\)。",
+      "steps": [
+        "令 \\(w=t+p(x)\\)。要求 \\(p''=1\\)，故 \\(p=x^2/2+Ax+B\\)。端点给 \\(B=0,A=-1/2\\)。",
+        "令 \\(v=u-w\\)，则零边界、无源，初值为 \\(f(x)+x(1-x)/2\\)。",
+        "投影得到 \\(b_n=2\\int_0^1[f(y)+y(1-y)/2]\\sin(n\\pi y)dy\\)，第 n 模态按 \\(e^{-n^2\\pi^2t}\\) 衰减。"
+      ],
+      "method": "构造同时满足 PDE 和端点的特解",
+      "choices": [
+        {
+          "text": "构造同时满足 PDE 和端点的特解",
+          "correct": true
+        },
+        {
+          "text": "只减去 t 就设新源项为零",
+          "correct": false
+        },
+        {
+          "text": "用余弦基处理零温度",
+          "correct": false
+        }
+      ],
+      "reason": "令 \\(w=t+p(x)\\)。要求 \\(p''=1\\)，故 \\(p=x^2/2+Ax+B\\)。端点给 \\(B=0,A=-1/2\\)。 令 \\(v=u-w\\)，则零边界、无源，初值为 \\(f(x)+x(1-x)/2\\)。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-7",
+      "title": "双侧最大值原理",
+      "source": "2026 Practice Final · Q4b · 分步复习",
+      "question": "Two heat solutions on \\((0,1)\\) share endpoint data. The absolute initial gap is bounded by \\(\\varepsilon\\sin(\\pi x)\\). Prove the corresponding decaying bound.",
+      "answer": "\\(\\lvert z\\rvert\\le\\varepsilon e^{-\\pi^2t}\\sin(\\pi x)\\)。",
+      "steps": [
+        "记 \\(z=\\tilde u-u\\)，相减得 \\(z_t=z_{xx}\\) 且端点为零。",
+        "令 \\(b=\\varepsilon e^{-\\pi^2t}\\sin(\\pi x)\\)，它也满足热方程。初始时 z 和 −z 都不超过 b。",
+        "对 \\(z-b\\) 与 \\(-z-b\\) 分别用最大值原理。两者在初始线和两端均非正，因此内部也非正。"
+      ],
+      "method": "用最低模态分别控制误差的正负两面",
+      "choices": [
+        {
+          "text": "用最低模态分别控制误差的正负两面",
+          "correct": true
+        },
+        {
+          "text": "只证明误差上界",
+          "correct": false
+        },
+        {
+          "text": "将绝对值直接当光滑热解",
+          "correct": false
+        }
+      ],
+      "reason": "记 \\(z=\\tilde u-u\\)，相减得 \\(z_t=z_{xx}\\) 且端点为零。 令 \\(b=\\varepsilon e^{-\\pi^2t}\\sin(\\pi x)\\)，它也满足热方程。初始时 z 和 −z 都不超过 b。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-8",
+      "title": "平方正弦的奇偶投影",
+      "source": "2026 Practice Final · Q5a · 分步复习",
+      "question": "Find the Fourier sine coefficients of \\(\\sin^2x\\) on \\((0,\\pi)\\).",
+      "answer": "偶数项零，奇数项 \\(8/[\\pi n(4-n^2)]\\)。",
+      "steps": [
+        "\\(b_n=(2/\\pi)\\int_0^\\pi\\sin^2x\\sin(nx)dx\\)。反射 \\(x\\mapsto\\pi-x\\)，偶数 n 时被积函数变号，故为零。",
+        "奇数 n 时用 \\(2\\sin^2x=1-\\cos2x\\)，再用 \\(2\\cos2x\\sin nx=\\sin((n+2)x)+\\sin((n-2)x)\\)。",
+        "积分得 \\(b_n=[2/n-1/(n+2)-1/(n-2)]/\\pi\\)，通分得分子 −8。"
+      ],
+      "method": "先用反射排除偶数，再做积化和差",
+      "choices": [
+        {
+          "text": "先用反射排除偶数，再做积化和差",
+          "correct": true
+        },
+        {
+          "text": "在 n=2 时直接除以零",
+          "correct": false
+        },
+        {
+          "text": "直接把降幂公式当正弦展开",
+          "correct": false
+        }
+      ],
+      "reason": "\\(b_n=(2/\\pi)\\int_0^\\pi\\sin^2x\\sin(nx)dx\\)。反射 \\(x\\mapsto\\pi-x\\)，偶数 n 时被积函数变号，故为零。 奇数 n 时用 \\(2\\sin^2x=1-\\cos2x\\)，再用 \\(2\\cos2x\\sin nx=\\sin((n+2)x)+\\sin((n-2)x)\\)。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-9",
+      "title": "共振频率上的投影为零",
+      "source": "2026 Practice Final · Q5b · 分步复习",
+      "question": "Solve \\(u_{tt}-u_{xx}=\\sin^2x\\cos(2t)\\) on \\((0,\\pi)\\) with zero initial data and fixed ends.",
+      "answer": "\\(u=\\sum_{n\\text{ odd}}b_n(\\cos2t-\\cos nt)\\sin(nx)/(n^2-4)\\)，\\(b_n=8/[\\pi n(4-n^2)]\\)。",
+      "steps": [
+        "写 \\(u=\\sum a_n\\sin nx\\)，得 \\(a_n^{\\prime\\prime}+n^2a_n=b_n\\cos(2t)\\)。这里 \\(b_n=(2/\\pi)\\int_0^\\pi\\sin^2x\\sin(nx)dx\\)。反射 \\(x\\mapsto\\pi-x\\) 使偶数项为零；对奇数 n 降幂、积化和差后得 \\([2/n-1/(n+2)-1/(n-2)]/\\pi\\)。",
+        "当 n=2，外力投影为零，初值也为零，所以 \\(a_2=0\\)。",
+        "奇数 n 时试 \\(A\\cos2t\\)，代入得 \\((n^2-4)A=b_n\\)，再加 \\(-A\\cos nt\\) 来抵消初位移，初速度自动为零。"
+      ],
+      "method": "检查共振频率是否真的有源项",
+      "choices": [
+        {
+          "text": "检查共振频率是否真的有源项",
+          "correct": true
+        },
+        {
+          "text": "见到 cos(2t) 就加共振增长项",
+          "correct": false
+        },
+        {
+          "text": "让所有模态使用同一频率",
+          "correct": false
+        }
+      ],
+      "reason": "写 \\(u=\\sum a_n\\sin nx\\)，得 \\(a_n^{\\prime\\prime}+n^2a_n=b_n\\cos(2t)\\)。这里 \\(b_n=(2/\\pi)\\int_0^\\pi\\sin^2x\\sin(nx)dx\\)。反射 \\(x\\mapsto\\pi-x\\) 使偶数项为零；对奇数 n 降幂、积化和差后得 \\([2/n-1/(n+2)-1/(n-2)]/\\pi\\)。 当 n=2，外力投影为零，初值也为零，所以 \\(a_2=0\\)。"
+    },
+    {
+      "week": "final",
+      "id": "mat311-final-10",
+      "title": "单位圆内外的 PDE 分类",
+      "source": "2026 Practice Final · Q6 · 分步复习",
+      "question": "Classify \\((1-x^2)v_{xx}-2xyv_{xy}+(1-y^2)v_{yy}+v_x=0\\) everywhere.",
+      "answer": "单位圆内椭圆型，圆上抛物型，圆外双曲型。",
+      "steps": [
+        "\\(A=1-x^2,B=-xy,C=1-y^2\\)。一阶项不参与分类。",
+        "\\(B^2-AC=x^2y^2-(1-x^2-y^2+x^2y^2)=x^2+y^2-1\\)。",
+        "负值对应椭圆，零对应抛物，正值对应双曲。圆上 A 和 C 不会同时为零。"
+      ],
+      "method": "按 2B 约定取混合项系数的一半",
+      "choices": [
+        {
+          "text": "按 2B 约定取混合项系数的一半",
+          "correct": true
+        },
+        {
+          "text": "用 −2xy 直接算 B²−AC",
+          "correct": false
+        },
+        {
+          "text": "按一次项判断类型",
+          "correct": false
+        }
+      ],
+      "reason": "\\(A=1-x^2,B=-xy,C=1-y^2\\)。一阶项不参与分类。 \\(B^2-AC=x^2y^2-(1-x^2-y^2+x^2y^2)=x^2+y^2-1\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-5",
+      "title": "变速度的特征不变量",
+      "source": "2024 Q1a · 改编 · 分步复习",
+      "question": "Solve \\((1+x^2)u_x+u_y=0\\) and impose \\(u(0,y)=\\cos y\\).",
+      "answer": "\\(u=\\cos(y-\\arctan x)\\)。",
+      "steps": [
+        "因 \\(1+x^2>0\\)，除后有 \\(u_x+u_y/(1+x^2)=0\\)。沿线 \\(dy/dx=1/(1+x^2)\\)。",
+        "积分得 \\(y=\\arctan x+C\\)，故 \\(u=F(y-\\arctan x)\\)。",
+        "取 x=0，任意 y 都给 \\(F(y)=\\cos y\\)。因此所有标签均有唯一取值。"
+      ],
+      "method": "先将 x 的系数化为 1，沿轨迹确定常量",
+      "choices": [
+        {
+          "text": "先将 x 的系数化为 1，沿轨迹确定常量",
+          "correct": true
+        },
+        {
+          "text": "把特征线斜率倒过来",
+          "correct": false
+        },
+        {
+          "text": "将一个初值点用于所有特征",
+          "correct": false
+        }
+      ],
+      "reason": "因 \\(1+x^2>0\\)，除后有 \\(u_x+u_y/(1+x^2)=0\\)。沿线 \\(dy/dx=1/(1+x^2)\\)。 积分得 \\(y=\\arctan x+C\\)，故 \\(u=F(y-\\arctan x)\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-13",
+      "title": "特征线上积累非零源项",
+      "source": "2024 Q1b · 改编",
+      "question": "Solve \\(u_x+yu_y=e^x\\) with \\(u(0,y)=y^2\\).",
+      "answer": "\\(u=y^2e^{-2x}+e^x-1\\)。",
+      "steps": [
+        "沿线 \\(dy/dx=y\\) 得 \\(y=Ce^x\\)，固定标签 \\(C=ye^{-x}\\)。零轨迹也包括在内。",
+        "由链式法则 \\(du/dx=u_x+yu_y=e^x\\)。从 0 到 x 积分，增量为 \\(e^x-1\\)。",
+        "轨迹起点为 \\((0,C)\\)，故起始值是 \\(C^2\\)，将 C 换回即可。"
+      ],
+      "method": "先固定轨迹标签，再积分右端",
+      "choices": [
+        {
+          "text": "先固定轨迹标签，再积分右端",
+          "correct": true
+        },
+        {
+          "text": "沿线令 u 为常数",
+          "correct": false
+        },
+        {
+          "text": "将当前 y 当作起点纵坐标",
+          "correct": false
+        }
+      ],
+      "reason": "沿线 \\(dy/dx=y\\) 得 \\(y=Ce^x\\)，固定标签 \\(C=ye^{-x}\\)。零轨迹也包括在内。 由链式法则 \\(du/dx=u_x+yu_y=e^x\\)。从 0 到 x 积分，增量为 \\(e^x-1\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-14",
+      "title": "全线波动与常数初速度",
+      "source": "2024 Q2a · 改编",
+      "question": "Solve the unit-speed wave equation on the line with displacement \\(\\sin x\\) and velocity 1.",
+      "answer": "\\(u=\\sin x\\cos t+t\\)。",
+      "steps": [
+        "d’Alembert 公式的位移项为 \\([\\sin(x+t)+\\sin(x-t)]/2\\)。",
+        "和差恒等式化为 \\(\\sin x\\cos t\\)，速度项为 \\(\\int_{x-t}^{x+t}1\\,dy/2=t\\)。",
+        "相加后求导得 \\(u_t=-\\sin x\\sin t+1\\)。取 t=0 恢复初速度 1。"
+      ],
+      "method": "将初速度在依赖区间积分",
+      "choices": [
+        {
+          "text": "将初速度在依赖区间积分",
+          "correct": true
+        },
+        {
+          "text": "将速度取两端的平均",
+          "correct": false
+        },
+        {
+          "text": "删去空间常数项",
+          "correct": false
+        }
+      ],
+      "reason": "d’Alembert 公式的位移项为 \\([\\sin(x+t)+\\sin(x-t)]/2\\)。 和差恒等式化为 \\(\\sin x\\cos t\\)，速度项为 \\(\\int_{x-t}^{x+t}1\\,dy/2=t\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-6",
+      "title": "从两条特征线确定锥内解",
+      "source": "2024 Q2b · 改编 · 分步复习",
+      "question": "If \\(u_{tt}=u_{xx}\\) and u vanishes on both rays \\(t=\\lvert x\\rvert\\), prove that u vanishes inside the future cone.",
+      "answer": "整个未来锥内 \\(u=0\\)。",
+      "steps": [
+        "写 \\(u=F(x+t)+G(x-t)\\)。右射线给 \\(F(2x)+G(0)=0\\)，故 F 在非负半轴等于 \\(-G(0)\\)。",
+        "左射线给 \\(F(0)+G(2x)=0\\)，故 G 在非正半轴等于 \\(-F(0)\\)。",
+        "在锥内 \\(x+t>0,x-t<0\\)，于是 \\(u=-G(0)-F(0)\\)，且原点条件给两者之和为零。"
+      ],
+      "method": "分开追踪两个行波的自变量",
+      "choices": [
+        {
+          "text": "分开追踪两个行波的自变量",
+          "correct": true
+        },
+        {
+          "text": "只使用右射线推两个行波",
+          "correct": false
+        },
+        {
+          "text": "把一条特征线上的零值直接推至全平面",
+          "correct": false
+        }
+      ],
+      "reason": "写 \\(u=F(x+t)+G(x-t)\\)。右射线给 \\(F(2x)+G(0)=0\\)，故 F 在非负半轴等于 \\(-G(0)\\)。 左射线给 \\(F(0)+G(2x)=0\\)，故 G 在非正半轴等于 \\(-F(0)\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-7",
+      "title": "绝热边界下梯度能量耗散",
+      "source": "2024 Q3a · 改编 · 分步复习",
+      "question": "For \\(u_t=u_{xx}\\) on the unit interval with insulated ends, prove that \\(Q(t)=\\frac12\\int_0^1u_x^2dx\\) cannot increase.",
+      "answer": "\\(Q'=-\\int_0^1u_t^2dx\\le0\\)。",
+      "steps": [
+        "求导给 \\(Q'=\\int_0^1u_xu_{xt}dx\\)。",
+        "分部积分得到 \\([u_xu_t]_0^1-\\int_0^1u_{xx}u_tdx\\)。两端绝热把边界项消掉。",
+        "利用 \\(u_{xx}=u_t\\)，剩余积分恰为负平方积分。"
+      ],
+      "method": "先对时间求导，再转移空间导数",
+      "choices": [
+        {
+          "text": "先对时间求导，再转移空间导数",
+          "correct": true
+        },
+        {
+          "text": "用均值守恒推出梯度能量守恒",
+          "correct": false
+        },
+        {
+          "text": "将分部积分后的负号丢掉",
+          "correct": false
+        }
+      ],
+      "reason": "求导给 \\(Q'=\\int_0^1u_xu_{xt}dx\\)。 分部积分得到 \\([u_xu_t]_0^1-\\int_0^1u_{xx}u_tdx\\)。两端绝热把边界项消掉。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-8",
+      "title": "热核的严格正性",
+      "source": "2024 Q3b · 改编 · 分步复习",
+      "question": "Construct a whole-line heat solution initially zero outside \\((-1,1)\\) but positive everywhere for every positive time.",
+      "answer": "该卷积对一切正时间和实数位置均严格为正。",
+      "steps": [
+        "取 \\(f(x)=(1-x^2)^+\\)。它连续，在两端以及外部为零，在内部严格为正。",
+        "令 \\(u=\\int_{-1}^1 e^{-(x-y)^2/(4t)}(1-y^2)dy/\\sqrt{4\\pi t}\\)。热核满足方程，且 t 趋零时恢复连续初值。",
+        "固定任意 x 与正时间，在 \\([-1/2,1/2]\\) 上初值至少为 3/4，热核有严格正的最小值，故积分为正。"
+      ],
+      "method": "选择非负局部初值，用正热核卷积",
+      "choices": [
+        {
+          "text": "选择非负局部初值，用正热核卷积",
+          "correct": true
+        },
+        {
+          "text": "按波速只在有限锥内传播",
+          "correct": false
+        },
+        {
+          "text": "直接把初温常数延续到正时间",
+          "correct": false
+        }
+      ],
+      "reason": "取 \\(f(x)=(1-x^2)^+\\)。它连续，在两端以及外部为零，在内部严格为正。 令 \\(u=\\int_{-1}^1 e^{-(x-y)^2/(4t)}(1-y^2)dy/\\sqrt{4\\pi t}\\)。热核满足方程，且 t 趋零时恢复连续初值。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-9",
+      "title": "指数函数的余弦级数",
+      "source": "2024 Q4 · 改编 · 分步复习",
+      "question": "Expand \\(e^x\\) on \\((0,\\pi)\\) in a Fourier cosine series and state the constant term.",
+      "answer": "常数项加 \\(\\sum_{n\\ge1}2[(-1)^ne^\\pi-1]\\cos(nx)/[\\pi(1+n^2)]\\)。",
+      "steps": [
+        "常数项为 \\((e^\\pi-1)/\\pi\\)。其余 \\(a_n=(2/\\pi)\\int_0^\\pi e^x\\cos nx\\,dx\\)。",
+        "设原函数为 \\(e^x(A\\cos nx+B\\sin nx)\\)。求导比较系数得 \\(A+nB=1,B-nA=0\\)，故 \\(A=1/(1+n^2),B=nA\\)。",
+        "端点正弦均为零，余弦分别为 1 与 \\((-1)^n\\)。"
+      ],
+      "method": "先求均值，利用指数乘余弦的原函数",
+      "choices": [
+        {
+          "text": "先求均值，利用指数乘余弦的原函数",
+          "correct": true
+        },
+        {
+          "text": "认为余弦展开没有常数",
+          "correct": false
+        },
+        {
+          "text": "将 cos(nπ) 一律设为 1",
+          "correct": false
+        }
+      ],
+      "reason": "常数项为 \\((e^\\pi-1)/\\pi\\)。其余 \\(a_n=(2/\\pi)\\int_0^\\pi e^x\\cos nx\\,dx\\)。 设原函数为 \\(e^x(A\\cos nx+B\\sin nx)\\)。求导比较系数得 \\(A+nB=1,B-nA=0\\)，故 \\(A=1/(1+n^2),B=nA\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-10",
+      "title": "带线性初温的绝热杆",
+      "source": "2024 Q5a · 改编 · 分步复习",
+      "question": "Solve \\(u_t=u_{xx}\\) on \\((0,\\pi)\\) with insulated ends and initial data x. Find the limiting temperature.",
+      "answer": "\\(u=\\pi/2-(4/\\pi)\\sum_{n\\text{ odd}}e^{-n^2t}\\cos(nx)/n^2\\)，极限为 \\(\\pi/2\\)。",
+      "steps": [
+        "平均值为 \\(\\pi^{-1}\\int_0^\\pi xdx=\\pi/2\\)，它不随时间改变。",
+        "对正频率分部积分，\\(\\int_0^\\pi x\\cos(nx)dx=[x\\sin(nx)/n+\\cos(nx)/n^2]_0^\\pi=[(-1)^n-1]/n^2\\)。",
+        "乘 \\(2/\\pi\\) 得偶数项零、奇数项 \\(-4/(\\pi n^2)\\)。每一非零频率乘 \\(e^{-n^2t}\\)，系数绝对可和。"
+      ],
+      "method": "取平均值作为零模态，再算余弦投影",
+      "choices": [
+        {
+          "text": "取平均值作为零模态，再算余弦投影",
+          "correct": true
+        },
+        {
+          "text": "把绝热杆的温度全部衰减到零",
+          "correct": false
+        },
+        {
+          "text": "将 x 直接当作满足绝热边界的稳态",
+          "correct": false
+        }
+      ],
+      "reason": "平均值为 \\(\\pi^{-1}\\int_0^\\pi xdx=\\pi/2\\)，它不随时间改变。 对正频率分部积分，\\(\\int_0^\\pi x\\cos(nx)dx=[x\\sin(nx)/n+\\cos(nx)/n^2]_0^\\pi=[(-1)^n-1]/n^2\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-11",
+      "title": "周期热方程的奇源项",
+      "source": "2024 Q5b · 改编 · 分步复习",
+      "question": "Solve \\(u_t-u_{xx}=tx\\) on \\((-\\pi,\\pi)\\) with periodic boundary conditions and zero initial data.",
+      "answer": "\\(u=\\sum_{n\\ge1}2(-1)^{n+1}(n^2t-1+e^{-n^2t})\\sin(nx)/n^5\\)。",
+      "steps": [
+        "对正整数 n，\\(b_n=(2/\\pi)\\int_0^\\pi x\\sin(nx)dx=2(-1)^{n+1}/n\\)。常数项和余弦项为零。",
+        "写 \\(a_n'+n^2a_n=b_nt,a_n(0)=0\\)。乘 \\(e^{n^2t}\\)，得 \\(a_n=b_ne^{-n^2t}\\int_0^t se^{n^2s}ds\\)。",
+        "分部积分得 \\(a_n=b_n[t/n^2-(1-e^{-n^2t})/n^4]\\)。在零时刻括号为零。"
+      ],
+      "method": "用周期正弦基投影奇函数再解一阶 ODE",
+      "choices": [
+        {
+          "text": "用周期正弦基投影奇函数再解一阶 ODE",
+          "correct": true
+        },
+        {
+          "text": "奇函数只用余弦基",
+          "correct": false
+        },
+        {
+          "text": "忽略源项中的 t",
+          "correct": false
+        }
+      ],
+      "reason": "对正整数 n，\\(b_n=(2/\\pi)\\int_0^\\pi x\\sin(nx)dx=2(-1)^{n+1}/n\\)。常数项和余弦项为零。 写 \\(a_n'+n^2a_n=b_nt,a_n(0)=0\\)。乘 \\(e^{n^2t}\\)，得 \\(a_n=b_ne^{-n^2t}\\int_0^t se^{n^2s}ds\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-1",
+      "title": "圆环中的径向解",
+      "source": "2024 Q6 · 改编 · 分步复习",
+      "question": "Find a radial harmonic function on \\(1<r<3\\) with \\(u(1)=2,u(3)=5\\).",
+      "answer": "\\(u=2+3\\log r/\\log3\\)。",
+      "steps": [
+        "二维径向解满足 \\(u''+u'/r=0\\)，乘 r 得 \\((ru')'=0\\)。",
+        "一次积分得 \\(ru'=A\\)，再积分得 \\(u=A\\log r+B\\)。圆环不含原点，可保留对数项。",
+        "代 r=1 得 B=2，代 r=3 得 \\(A\\log3=3\\)。"
+      ],
+      "method": "把径向 Laplace 方程写成全导数",
+      "choices": [
+        {
+          "text": "把径向 Laplace 方程写成全导数",
+          "correct": true
+        },
+        {
+          "text": "圆环中直接去掉对数项",
+          "correct": false
+        },
+        {
+          "text": "用三维的 1/r 形式",
+          "correct": false
+        }
+      ],
+      "reason": "二维径向解满足 \\(u''+u'/r=0\\)，乘 r 得 \\((ru')'=0\\)。 一次积分得 \\(ru'=A\\)，再积分得 \\(u=A\\log r+B\\)。圆环不含原点，可保留对数项。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-15",
+      "title": "沿抛物特征线求通解",
+      "source": "2025 Q1a · 改编",
+      "question": "Find the general solution of \\(u_x+xu_y=1\\) and verify it.",
+      "answer": "\\(u=x+F(y-x^2/2)\\)，F 为任意可微函数。",
+      "steps": [
+        "\\(dy/dx=x\\)，从而 \\(y=x^2/2+C\\)。轨迹标签为 \\(C=y-x^2/2\\)。",
+        "沿轨迹 \\(du/dx=1\\)，得 \\(u=x+F(C)\\)。积分常数可以依赖轨迹标签。",
+        "求偏导 \\(u_x=1-xF'(C),u_y=F'(C)\\)，代回两项相消，剩 1。"
+      ],
+      "method": "把 x 当参数，先求轨迹再积分函数值",
+      "choices": [
+        {
+          "text": "把 x 当参数，先求轨迹再积分函数值",
+          "correct": true
+        },
+        {
+          "text": "把积分常数写成唯一数字",
+          "correct": false
+        },
+        {
+          "text": "忽略源项 1",
+          "correct": false
+        }
+      ],
+      "reason": "\\(dy/dx=x\\)，从而 \\(y=x^2/2+C\\)。轨迹标签为 \\(C=y-x^2/2\\)。 沿轨迹 \\(du/dx=1\\)，得 \\(u=x+F(C)\\)。积分常数可以依赖轨迹标签。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-4",
+      "title": "闭合特征线上的相容性",
+      "source": "2025 Q1b · 改编 · 分步复习",
+      "question": "Can a smooth single-valued solution satisfy \\(-yu_x+xu_y=1\\) on an annulus centered at zero?",
+      "answer": "不存在全局单值解。",
+      "steps": [
+        "令 \\(x=R\\cos s,y=R\\sin s\\)，故 \\(x'=-y,y'=x\\)。",
+        "链式法则给 \\(du/ds=-yu_x+xu_y=1\\)，从 0 到 \\(2\\pi\\) 积分得到增量 \\(2\\pi\\)。",
+        "起点终点完全相同，单值函数之差只能是零，与积分矛盾。"
+      ],
+      "method": "沿圆走一周检查净变化",
+      "choices": [
+        {
+          "text": "沿圆走一周检查净变化",
+          "correct": true
+        },
+        {
+          "text": "把角度当成全圆环上的单值函数",
+          "correct": false
+        },
+        {
+          "text": "只检验局部导数就断言有全局解",
+          "correct": false
+        }
+      ],
+      "reason": "令 \\(x=R\\cos s,y=R\\sin s\\)，故 \\(x'=-y,y'=x\\)。 链式法则给 \\(du/ds=-yu_x+xu_y=1\\)，从 0 到 \\(2\\pi\\) 积分得到增量 \\(2\\pi\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-16",
+      "title": "指数初速的传播",
+      "source": "2025 Q2a · 改编",
+      "question": "Solve \\(u_{tt}=u_{xx}\\) on the line with \\(u(x,0)=\\cos x,u_t(x,0)=e^x\\).",
+      "answer": "\\(u=\\cos x\\cos t+e^x\\sinh t\\)。",
+      "steps": [
+        "传播速度为 1。初位移贡献 \\([\\cos(x+t)+\\cos(x-t)]/2=\\cos x\\cos t\\)。",
+        "速度贡献 \\(\\int_{x-t}^{x+t}e^y dy/2=(e^{x+t}-e^{x-t})/2\\)。",
+        "提取 \\(e^x\\) 得 \\(e^x\\sinh t\\)。该项在零时刻值为零、时间导数为 \\(e^x\\)。"
+      ],
+      "method": "用两端平均处理位移，积分处理速度",
+      "choices": [
+        {
+          "text": "用两端平均处理位移，积分处理速度",
+          "correct": true
+        },
+        {
+          "text": "用 cosh t 乘速度",
+          "correct": false
+        },
+        {
+          "text": "只取右端点计算位移",
+          "correct": false
+        }
+      ],
+      "reason": "传播速度为 1。初位移贡献 \\([\\cos(x+t)+\\cos(x-t)]/2=\\cos x\\cos t\\)。 速度贡献 \\(\\int_{x-t}^{x+t}e^y dy/2=(e^{x+t}-e^{x-t})/2\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-17",
+      "title": "自由两端的通用波动展开",
+      "source": "2025 Q2b · 改编",
+      "question": "Solve \\(u_{tt}=u_{xx}\\) with free ends on \\((0,\\pi)\\) and compatible data \\(f,g\\). Write all Fourier coefficients.",
+      "answer": "\\(u=f_0+tg_0+\\sum_{n\\ge1}(f_n\\cos nt+g_n\\sin(nt)/n)\\cos(nx)\\)。",
+      "steps": [
+        "设 \\(f_0,g_0\\) 为区间平均值。对正整数 n，\\(f_n=(2/\\pi)\\int_0^\\pi f(x)\\cos(nx)dx\\)，将 f 换成 g 得 \\(g_n\\)。",
+        "常数项满足 \\(a_0''=0\\)，由初值得 \\(f_0+g_0t\\)。",
+        "正频率 \\(a_n''+n^2a_n=0\\)，所以 \\(a_n=A\\cos nt+B\\sin nt\\)。零时刻匹配 \\(A=f_n,nB=g_n\\)。"
+      ],
+      "method": "按余弦展开，单独求零模态",
+      "choices": [
+        {
+          "text": "按余弦展开，单独求零模态",
+          "correct": true
+        },
+        {
+          "text": "把 n=0 直接代入含 1/n 的项",
+          "correct": false
+        },
+        {
+          "text": "用固定端的奇延拓",
+          "correct": false
+        }
+      ],
+      "reason": "设 \\(f_0,g_0\\) 为区间平均值。对正整数 n，\\(f_n=(2/\\pi)\\int_0^\\pi f(x)\\cos(nx)dx\\)，将 f 换成 g 得 \\(g_n\\)。 常数项满足 \\(a_0''=0\\)，由初值得 \\(f_0+g_0t\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-18",
+      "title": "反应热方程的必要与充分条件",
+      "source": "2025 Q3 · 改编",
+      "question": "When does every smooth compatible initial profile decay for \\(u_t+bu=u_{xx}\\) on \\((0,\\pi)\\) with zero endpoint values?",
+      "answer": "\\(b>-1\\)，临界等号排除。",
+      "steps": [
+        "写成正弦级数得 \\(a_n'=-(n^2+b)a_n\\)，所以 \\(a_n(t)=a_n(0)e^{-(n^2+b)t}\\)。",
+        "选初值 \\(\\sin x\\)，得解 \\(e^{-(1+b)t}\\sin x\\)。若 \\(b\\le-1\\) 则它保持不变或增长。",
+        "当 \\(b>-1\\)，全部模态的绝对值衰减至少与 \\(e^{-(1+b)t}\\) 一样快。光滑且两端为零的初值两次分部积分得系数为 \\(O(1/n^2)\\)，可求和。"
+      ],
+      "method": "最低频率给必要条件，高频率一并估计给充分性",
+      "choices": [
+        {
+          "text": "最低频率给必要条件，高频率一并估计给充分性",
+          "correct": true
+        },
+        {
+          "text": "用 b 大于 0 作为必要条件",
+          "correct": false
+        },
+        {
+          "text": "只验证一个模态就宣称所有初值都衰减",
+          "correct": false
+        }
+      ],
+      "reason": "写成正弦级数得 \\(a_n'=-(n^2+b)a_n\\)，所以 \\(a_n(t)=a_n(0)e^{-(n^2+b)t}\\)。 选初值 \\(\\sin x\\)，得解 \\(e^{-(1+b)t}\\sin x\\)。若 \\(b\\le-1\\) 则它保持不变或增长。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-12",
+      "title": "平方函数正弦展开与端点贡献",
+      "source": "2025 Q4 · 改编 · 分步复习",
+      "question": "Compute the sine coefficients of \\(x^2\\) on \\((0,\\pi)\\).",
+      "answer": "\\(b_n=-2\\pi(-1)^n/n+4[(-1)^n-1]/(\\pi n^3)\\)。",
+      "steps": [
+        "设 \\(I=\\int_0^\\pi x^2\\sin(nx)dx\\)，分部积分得 \\(I=-\\pi^2(-1)^n/n+(2/n)\\int_0^\\pi x\\cos(nx)dx\\)。",
+        "后一个积分为 \\([x\\sin(nx)/n+\\cos(nx)/n^2]_0^\\pi=[(-1)^n-1]/n^2\\)。",
+        "乘回 \\(2/\\pi\\)。首项是 1/n 量级，因为右端初值不为零，奇延拓有跳跃。"
+      ],
+      "method": "两次分部积分，第一次保留右端点",
+      "choices": [
+        {
+          "text": "两次分部积分，第一次保留右端点",
+          "correct": true
+        },
+        {
+          "text": "把右端的余弦项直接抹掉",
+          "correct": false
+        },
+        {
+          "text": "误认为平方函数的正弦系数全部为零",
+          "correct": false
+        }
+      ],
+      "reason": "设 \\(I=\\int_0^\\pi x^2\\sin(nx)dx\\)，分部积分得 \\(I=-\\pi^2(-1)^n/n+(2/n)\\int_0^\\pi x\\cos(nx)dx\\)。 后一个积分为 \\([x\\sin(nx)/n+\\cos(nx)/n^2]_0^\\pi=[(-1)^n-1]/n^2\\)。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-2",
+      "title": "外域 Laplace 与有界性",
+      "source": "2025 Q5 · 改编 · 分步复习",
+      "question": "Find the bounded harmonic extension of \\(3+2\\cos(3\\theta)\\) to \\(r>2\\) from the circle \\(r=2\\).",
+      "answer": "\\(u=3+16r^{-3}\\cos(3\\theta)\\)。",
+      "steps": [
+        "零频为 \\(A+B\\log r\\)，有界要求 B=0。",
+        "频率 3 的径向方程为 \\(r^2R''+rR'-9R=0\\)，代 \\(R=r^p\\) 得 \\(p=\\pm3\\)，舍去正幂。",
+        "在 r=2 匹配，常数为 3，且 \\(C/8=2\\)，得 C=16。"
+      ],
+      "method": "按角频率分离，在无穷远排除增长项",
+      "choices": [
+        {
+          "text": "按角频率分离，在无穷远排除增长项",
+          "correct": true
+        },
+        {
+          "text": "保留正幂，舍去负幂",
+          "correct": false
+        },
+        {
+          "text": "把有界理解为必须趋于零",
+          "correct": false
+        }
+      ],
+      "reason": "零频为 \\(A+B\\log r\\)，有界要求 B=0。 频率 3 的径向方程为 \\(r^2R''+rR'-9R=0\\)，代 \\(R=r^p\\) 得 \\(p=\\pm3\\)，舍去正幂。"
+    },
+    {
+      "week": "past",
+      "id": "mat311-past-3",
+      "title": "四阶扩散与 Fourier 变换",
+      "source": "2025 Q6 · 改编 · 分步复习",
+      "question": "Solve \\(u_t=-u_{xxxx}\\) on the line with smooth compactly supported initial data f and \\(\\hat f(\\xi)=\\int_{\\mathbb R}f(x)e^{-ix\\xi}dx\\).",
+      "answer": "\\(u(x,t)=\\frac1{2\\pi}\\int_{\\mathbb R} e^{ix\\xi-t\\xi^4}\\hat f(\\xi)d\\xi\\)。",
+      "steps": [
+        "每求一次空间导数就乘 \\(i\\xi\\)，故四阶导数对应 \\((i\\xi)^4=\\xi^4\\)。",
+        "\\(\\partial_t\\hat u=-\\xi^4\\hat u\\)，积分得 \\(\\hat u=e^{-t\\xi^4}\\hat f\\)。",
+        "按题目归一化逆变换。取 t=0 可恢复初始函数。"
+      ],
+      "method": "对空间变换，保留时间 ODE",
+      "choices": [
+        {
+          "text": "对空间变换，保留时间 ODE",
+          "correct": true
+        },
+        {
+          "text": "用二阶扩散的平方频率",
+          "correct": false
+        },
+        {
+          "text": "把指数写成正增长",
+          "correct": false
+        }
+      ],
+      "reason": "每求一次空间导数就乘 \\(i\\xi\\)，故四阶导数对应 \\((i\\xi)^4=\\xi^4\\)。 \\(\\partial_t\\hat u=-\\xi^4\\hat u\\)，积分得 \\(\\hat u=e^{-t\\xi^4}\\hat f\\)。"
     }
   ],
   "strategies": [
@@ -1998,8 +3868,49 @@
     "hw-test-Q2",
     "hw-test-Q3",
     "hw-test-Q4b",
-    "hw-test-Q4c"
+    "hw-test-Q4c",
+    "mat311-9-1",
+    "mat311-9-2",
+    "mat311-9-3",
+    "mat311-10-1",
+    "mat311-10-2",
+    "mat311-10-3",
+    "mat311-10-4",
+    "mat311-10-5",
+    "mat311-11-1",
+    "mat311-11-2",
+    "mat311-11-3",
+    "mat311-11-4",
+    "mat311-11-5",
+    "mat311-final-1",
+    "mat311-final-2",
+    "mat311-final-3",
+    "mat311-final-4",
+    "mat311-final-5",
+    "mat311-final-6",
+    "mat311-final-7",
+    "mat311-final-8",
+    "mat311-final-9",
+    "mat311-final-10",
+    "mat311-past-1",
+    "mat311-past-2",
+    "mat311-past-3",
+    "mat311-past-4",
+    "mat311-past-5",
+    "mat311-past-6",
+    "mat311-past-7",
+    "mat311-past-8",
+    "mat311-past-9",
+    "mat311-past-10",
+    "mat311-past-11",
+    "mat311-past-12",
+    "mat311-past-13",
+    "mat311-past-14",
+    "mat311-past-15",
+    "mat311-past-16",
+    "mat311-past-17",
+    "mat311-past-18"
   ],
-  "weekNote": "Week 1–4 沿用原课程分类；Week 5–8 按对应 Practice 分组；Term Test 3 单列，覆盖热方程、波动方程和边界判断。",
-  "sourceNote": "题目据你提供的课堂笔记、HW1–4、Tutorial 1–3、模拟 Test 与思睿讲义整理。解答对照所附答案，并补齐计算。教材章节型例题取自所给讲义，未把它们冒称为 Strauss 原书编号例题。 新增内容按你提供的 HW 与 Term Test 3 讲解整理。"
+  "weekNote": "Week 9–11 按 Practice 编号。Term Test 3、2026 Practice Final 与历届期末题型分开练习。",
+  "sourceNote": "题目据你提供的课堂笔记、HW1–4、Tutorial 1–3、模拟 Test 与思睿讲义整理。解答对照所附答案，并补齐计算。教材章节型例题取自所给讲义，未把它们冒称为 Strauss 原书编号例题。 新增内容按你提供的 HW 与 Term Test 3 讲解整理。 Week 9–11 按 Practice 9–11 编排。Practice Final 2026 收录六题十问。2024、2025 期末各小问按考点改编。"
 }

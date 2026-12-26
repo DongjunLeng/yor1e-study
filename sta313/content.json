@@ -19,6 +19,31 @@
       "id": 4,
       "title": "多项 Logistic 回归",
       "lectures": "Multinomial Logistic · Class 4 多项部分"
+    },
+    {
+      "id": 5,
+      "title": "有序 Logistic 与比例优势",
+      "lectures": "Class 6 · Final Review I · Ordinal Logistic Regression"
+    },
+    {
+      "id": 6,
+      "title": "Poisson 回归与计数诊断",
+      "lectures": "Final Review II · pp. 5–12"
+    },
+    {
+      "id": 7,
+      "title": "分类树、剪枝与评估",
+      "lectures": "Final Review III · pp. 5–11"
+    },
+    {
+      "id": 8,
+      "title": "集成学习与随机森林",
+      "lectures": "Final Review III · pp. 12–19"
+    },
+    {
+      "id": "final",
+      "title": "Final · 综合题型",
+      "lectures": "Final Review I–III · 2024 Final · 改编"
     }
   ],
   "notes": [
@@ -360,6 +385,402 @@
       "pitfall": "优化停止不保证有限稳定MLE；惩罚、变量选择与验证应明确。",
       "examples": [
         "w4-9"
+      ]
+    },
+    {
+      "week": 5,
+      "title": "从累计概率还原单类概率",
+      "recognize": "For ordered levels 1, 2, 3, let \\(\\operatorname{logit}P(Y\\le j)=\\alpha_j-\\eta\\), with cutpoints −1 and 1 and \\(\\eta=0\\). Find the three probabilities.",
+      "method": "先算两个累积概率，再相减",
+      "steps": [
+        "令 \\(L(z)=1/(1+e^{-z})\\)。第一条界线给 \\(P(Y\\le1)=L(-1)=0.26894\\)。",
+        "第二条给 \\(P(Y\\le2)=L(1)=0.73106\\)。中间一类的概率为 \\(0.73106-0.26894=0.46212\\)。",
+        "最后一类为 \\(1-0.73106=0.26894\\)。相加为 1，且两端对称。",
+        "约为 0.269、0.462、0.269。"
+      ],
+      "pitfall": "容易误选「将第二个累计值当作中间一类概率」。令 \\(L(z)=1/(1+e^{-z})\\)。第一条界线给 \\(P(Y\\le1)=L(-1)=0.26894\\)。",
+      "examples": [
+        "sta313-5-1"
+      ]
+    },
+    {
+      "week": 5,
+      "title": "系数正负与 odds 的方向",
+      "recognize": "If \\(\\operatorname{logit}P(Y\\le j)=\\alpha_j-0.6x\\), what happens to the odds of exceeding each cutpoint when x increases by two?",
+      "method": "先把事件改到高等级一侧，再指数化",
+      "steps": [
+        "低等级一侧的 log odds 为 \\(\\alpha_j-0.6x\\)。取补事件会倒转 odds，故高等级 log odds 为 \\(0.6x-\\alpha_j\\)。",
+        "x 增加 2 后差值为 \\(0.6(x+2)-0.6x=1.2\\)，阈值项抵消。",
+        "取指数得到 \\(e^{1.2}=3.3201\\)。每个切点共用斜率，因此倍率相同。",
+        "在任一切点以上的 odds 均变为原来的约 3.32 倍。"
+      ],
+      "pitfall": "容易误选「直接把 0.6 当作概率增加量」。低等级一侧的 log odds 为 \\(\\alpha_j-0.6x\\)。取补事件会倒转 odds，故高等级 log odds 为 \\(0.6x-\\alpha_j\\)。",
+      "examples": [
+        "sta313-5-2"
+      ]
+    },
+    {
+      "week": 5,
+      "title": "切点、参数数目与平行斜率",
+      "recognize": "For five ordered levels and three scalar predictors, compare the parameter counts for proportional odds and a baseline multinomial logit. Why omit a separate intercept in the former?",
+      "method": "先数切点，再判断斜率是否共享",
+      "steps": [
+        "五等级有四个累积切点，共享三个斜率，合计 \\(4+3=7\\)。",
+        "若额外写截距 b，预测式 \\(\\alpha_j-b-x^T\\beta\\) 在所有切点和 b 同加常数时保持不变，参数无法唯一识别。",
+        "基准多项模型有四条方程，每条单独估计截距及三个斜率，合计 \\(4(1+3)=16\\)。",
+        "有序模型 7 个，自由基准多项模型 16 个。"
+      ],
+      "pitfall": "容易误选「给每个切点再配一个截距」。五等级有四个累积切点，共享三个斜率，合计 \\(4+3=7\\)。",
+      "examples": [
+        "sta313-5-3"
+      ]
+    },
+    {
+      "week": 6,
+      "title": "Poisson 指数族与 score",
+      "recognize": "For independent Poisson counts with \\(\\log\\mu_i=x_i^T\\beta\\), derive the score and Hessian. Solve the intercept-only model for counts 1, 2, 6.",
+      "method": "展开 log likelihood 后用链式法则",
+      "steps": [
+        "\\(\\ell=\\sum_i[y_ix_i^T\\beta-e^{x_i^T\\beta}-\\log(y_i!)]\\)。因为 \\(d e^z/dz=e^z\\)，对每个系数求导都带出相应自变量。",
+        "得 \\(U=X^T(y-\\mu)\\)，再求导得 \\(H=-X^T\\operatorname{diag}(\\mu_i)X\\)。",
+        "只有截距时 \\(9-3e^{\\beta_0}=0\\)，所以 \\(e^{\\hat\\beta_0}=3\\)，二阶导为 −9。",
+        "\\(\\hat\\beta_0=\\log 3\\)，拟合均值为 3。"
+      ],
+      "pitfall": "容易误选「把样本均值直接当 log 截距」。\\(\\ell=\\sum_i[y_ix_i^T\\beta-e^{x_i^T\\beta}-\\log(y_i!)]\\)。因为 \\(d e^z/dz=e^z\\)，对每个系数求导都带出相应自变量。",
+      "examples": [
+        "sta313-6-1"
+      ]
+    },
+    {
+      "week": 6,
+      "title": "暴露量、率与计数",
+      "recognize": "A log-rate model is \\(\\log(\\mu/E)=-3+0.4x\\). Compare groups \\((E,x)=(100,0),(200,1)\\). Find fitted counts and rate ratio.",
+      "method": "把 log exposure 作为系数固定为 1 的 offset",
+      "steps": [
+        "移项得 \\(\\log\\mu=\\log E-3+0.4x\\)。因此先求单位暴露率，再乘 E。",
+        "第一组 \\(100e^{-3}=4.979\\)，第二组 \\(200e^{-2.6}=14.855\\)。",
+        "率比为 \\(e^{0.4}=1.492\\)。计数比还要乘暴露量比 \\(200/100=2\\)，故为 2.984。",
+        "期望计数约 4.98 与 14.85，率比约 1.49。"
+      ],
+      "pitfall": "容易误选「把暴露量当成需要自由估计的普通斜率」。移项得 \\(\\log\\mu=\\log E-3+0.4x\\)。因此先求单位暴露率，再乘 E。",
+      "examples": [
+        "sta313-6-2"
+      ]
+    },
+    {
+      "week": 6,
+      "title": "嵌套模型与残差拟合优度",
+      "recognize": "Nested Poisson fits on the same observations give deviances 52 and 40, with residual df 32 and 30. Test the added terms at 5% and distinguish goodness of fit.",
+      "method": "先算两模型差，再分别确定自由度",
+      "steps": [
+        "在简化模型成立并满足常规大样本条件时，差 \\(52-40=12\\) 近似服从 \\(\\chi^2_{32-30}\\)。",
+        "自由度为 2，尾概率 \\(e^{-12/2}\\approx0.00248\\)，拒绝新增系数同时为零。",
+        "绝对拟合优度则比较 40 与 30 自由度的卡方，在该近似适用时尾概率约 0.105。两个问题使用的基准不同。",
+        "新增项显著。绝对拟合优度检验在 5% 下未拒绝。"
+      ],
+      "pitfall": "容易误选「用完整模型残差自由度检验差值」。在简化模型成立并满足常规大样本条件时，差 \\(52-40=12\\) 近似服从 \\(\\chi^2_{32-30}\\)。",
+      "examples": [
+        "sta313-6-3"
+      ]
+    },
+    {
+      "week": 6,
+      "title": "过度离散如何修正标准误",
+      "recognize": "Pearson's statistic is 180 on 80 residual df. Given slope 0.30 and Poisson SE 0.12, find the quasi-Poisson SE and decide significance at 5%.",
+      "method": "先求离散系数，再按平方根放大标准误",
+      "steps": [
+        "\\(\\hat\\phi=180/80=2.25\\)，提示条件方差超过均值。相同均值模型的系数估计保留。",
+        "协方差乘 2.25，所以标准误乘 \\(\\sqrt{2.25}=1.5\\)，新标准误 \\(0.12(1.5)=0.18\\)。",
+        "统计量由 2.50 变成 \\(0.30/0.18=1.67\\)，小于 \\(t_{0.975,80}\\approx1.99\\)。",
+        "修正后双侧检验在 5% 下不显著。"
+      ],
+      "pitfall": "容易误选「把标准误直接乘 2.25」。\\(\\hat\\phi=180/80=2.25\\)，提示条件方差超过均值。相同均值模型的系数估计保留。",
+      "examples": [
+        "sta313-6-4"
+      ]
+    },
+    {
+      "week": 6,
+      "title": "二次趋势的峰值与逐年倍率",
+      "recognize": "For \\(\\log\\mu(x)=2+0.4x-0.02x^2\\) with constant exposure, find the peak and the ratio from year 10 to 11.",
+      "method": "求导找连续峰值，用有限差分算一年变化",
+      "steps": [
+        "\\(d\\log\\mu/dx=0.4-0.04x\\)，令它为零得 x=10。二阶导数为负且指数递增，所以均值也在此最大。",
+        "一年差为 \\(0.4-0.02[(x+1)^2-x^2]=0.38-0.04x\\)。",
+        "在 10 代入得 −0.02，再取指数 \\(e^{-0.02}=0.9802\\)。",
+        "峰值在 10，下一年下降约 1.98%。"
+      ],
+      "pitfall": "容易误选「用峰值处导数零推出下一年均值相同」。\\(d\\log\\mu/dx=0.4-0.04x\\)，令它为零得 x=10。二阶导数为负且指数递增，所以均值也在此最大。",
+      "examples": [
+        "sta313-6-5"
+      ]
+    },
+    {
+      "week": 7,
+      "title": "加权 Gini 降幅",
+      "recognize": "A node contains 6 positives and 4 negatives. Its children contain (4,0) and (2,4). Compute the decrease in Gini impurity.",
+      "method": "先算各节点比例，再按子节点人数加权",
+      "steps": [
+        "父节点 \\(1-0.6^2-0.4^2=0.48\\)。左节点纯净，Gini 为 0。",
+        "右节点比例为 \\(1/3,2/3\\)，故 \\(G_R=1-1/9-4/9=4/9\\)。",
+        "子节点加权为 \\(0.4(0)+0.6(4/9)=4/15\\)，由父节点减去它。",
+        "降幅为 \\(0.48-4/15\\approx0.2133\\)。"
+      ],
+      "pitfall": "容易误选「两个子节点一律等权」。父节点 \\(1-0.6^2-0.4^2=0.48\\)。左节点纯净，Gini 为 0。",
+      "examples": [
+        "sta313-7-1"
+      ]
+    },
+    {
+      "week": 7,
+      "title": "交叉验证与 1-SE 规则",
+      "recognize": "Trees with 2, 4, 8 leaves have CV errors .24, .21, .20. The SE at the minimum is .015. Select trees by both rules.",
+      "method": "用最小误差那行的标准误建立上界",
+      "steps": [
+        "最低值 0.20 对应 8 叶，最小误差法直接选择它。",
+        "计算容许上界 \\(0.20+0.015=0.215\\)，4 叶与 8 叶符合，2 叶超过上界。",
+        "在合格者中取叶子最少的 4 叶。这与增大 \\(R(T)+\\alpha\\lvert T\\rvert\\) 中的复杂度惩罚方向一致。",
+        "最小误差选 8 叶，1-SE 选 4 叶。"
+      ],
+      "pitfall": "容易误选「对每棵树用各自的误差加一次 SE」。最低值 0.20 对应 8 叶，最小误差法直接选择它。",
+      "examples": [
+        "sta313-7-2"
+      ]
+    },
+    {
+      "week": 7,
+      "title": "混淆矩阵中的分母",
+      "recognize": "A classifier gives TP=36, FN=4, FP=12, TN=48. Find accuracy, sensitivity, specificity and precision.",
+      "method": "先圈出实际正类、实际负类与预测正类",
+      "steps": [
+        "总数为 100，正确数 \\(36+48=84\\)。实际正类为 \\(36+4=40\\)，所以 sensitivity 为 \\(36/40\\)。",
+        "实际负类为 \\(48+12=60\\)，所以 specificity 为 \\(48/60\\)。",
+        "预测正类为 \\(36+12=48\\)，故 precision 为 \\(36/48\\)。",
+        "依次为 84%、90%、80%、75%。"
+      ],
+      "pitfall": "容易误选「用预测正类作 sensitivity 的分母」。总数为 100，正确数 \\(36+48=84\\)。实际正类为 \\(36+4=40\\)，所以 sensitivity 为 \\(36/40\\)。",
+      "examples": [
+        "sta313-7-3"
+      ]
+    },
+    {
+      "week": 8,
+      "title": "OOB 投票与抽样概率",
+      "recognize": "For a bootstrap sample of size n from n cases, find the omission probability for one case. Which trees may predict that case for OOB evaluation?",
+      "method": "逐次计算未抽中概率，再限定可投票的树",
+      "steps": [
+        "一次有放回抽取避开该观测的概率为 \\(1-1/n\\)。",
+        "独立抽 n 次，概率为 \\((1-1/n)^n\\)。取对数得 \\(n\\log(1-1/n)\\to-1\\)。",
+        "对每个个体，只汇总训练时没抽到它的树的预测，再与真实类别比较，最后对个体汇总误差。",
+        "约 \\(e^{-1}=36.8\\%\\) 的树可为该个体做 OOB 评估。"
+      ],
+      "pitfall": "容易误选「把所有训练树一起投票当 OOB」。一次有放回抽取避开该观测的概率为 \\(1-1/n\\)。",
+      "examples": [
+        "sta313-8-1"
+      ]
+    },
+    {
+      "week": 8,
+      "title": "mtry 与树间相关性",
+      "recognize": "A classification forest uses p=9 predictors and mtry=3. Compare it with bagging and explain what 70 positive votes out of 100 mean.",
+      "method": "每次分裂时看候选特征数，再解释投票比例",
+      "steps": [
+        "传统 bagging 每次可用全部 9 个变量。这里每次只随机抽 3 个候选，属于分类随机森林，符合常用的平方根规则。",
+        "强特征有时不在候选集中，可降低树间相关性。若各树方差相同且相关为 \\(\\rho\\)，平均方差是 \\(\\sigma^2[\\rho+(1-\\rho)/B]\\)。",
+        "正类票占 \\(70/100=0.70\\)。若阈值为 0.5，则判正；票数比例的校准需另外检查。",
+        "每个分裂点选 3 个候选，正类投票占 70%。"
+      ],
+      "pitfall": "容易误选「把 mtry 解释成总树数」。传统 bagging 每次可用全部 9 个变量。这里每次只随机抽 3 个候选，属于分类随机森林，符合常用的平方根规则。",
+      "examples": [
+        "sta313-8-2"
+      ]
+    },
+    {
+      "week": 8,
+      "title": "平方损失下的逐轮残差",
+      "recognize": "At one observation y=8 and the current fit is 5. A regression tree predicts a residual of 2. With learning rate .1, find the next fit and residual.",
+      "method": "将新树的预测乘学习率再累加",
+      "steps": [
+        "平方损失下当前残差为 \\(8-5=3\\)。树在这个位置预测的修正为 2。",
+        "本轮只走 \\(0.1\\times2=0.2\\)，得到 \\(5+0.2=5.2\\)。",
+        "重新算残差 \\(8-5.2=2.8\\)，供下一轮拟合。更新方向由前一轮误差决定。",
+        "新拟合值为 5.2，新残差为 2.8。"
+      ],
+      "pitfall": "容易误选「把所有树结果简单取平均」。平方损失下当前残差为 \\(8-5=3\\)。树在这个位置预测的修正为 2。",
+      "examples": [
+        "sta313-8-3"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "从指数分布找自然参数",
+      "recognize": "Let Y be exponential with mean \\(\\mu\\). Express its density as a natural exponential family and recover the first two moments.",
+      "method": "令 y 的系数为自然参数，将剩余项写成负的累积函数",
+      "steps": [
+        "\\(\\log f=-\\log\\mu-y/\\mu\\)，所以 \\(\\theta=-1/\\mu<0\\)。",
+        "由于 \\(1/\\mu=-\\theta\\)，得到 \\(\\log f=y\\theta+\\log(-\\theta)\\)，所以 \\(A(\\theta)=-\\log(-\\theta)\\)。",
+        "求导得 \\(A'=-1/\\theta=\\mu\\)，\\(A''=1/\\theta^2=\\mu^2\\)。这里离散系数为 1。",
+        "自然参数为 \\(-1/\\mu\\)，均值为 \\(\\mu\\)，方差为 \\(\\mu^2\\)。"
+      ],
+      "pitfall": "容易误选「将速率直接当作正的自然参数」。\\(\\log f=-\\log\\mu-y/\\mu\\)，所以 \\(\\theta=-1/\\mu<0\\)。",
+      "examples": [
+        "sta313-final-1"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "从基准 odds 回到预测概率",
+      "recognize": "For a binary response the baseline event probability is 0.20. Two independent additive terms on the logit scale have odds ratios 2 and 3, with no interaction. Find the new probability and classify at .65.",
+      "method": "先换成 odds，乘两个倍率，再换回概率",
+      "steps": [
+        "基准 odds 是 \\(0.2/0.8=0.25\\)。模型在 log odds 上相加，在 odds 上相乘。",
+        "新 odds 是 \\(0.25\\times2\\times3=1.5\\)，令 \\(p/(1-p)=1.5\\)，得到 \\(2.5p=1.5\\)。",
+        "故 p 为 0.60，比阈值 0.65 小，判负。",
+        "概率 0.60，预测负类。"
+      ],
+      "pitfall": "容易误选「把概率直接乘六」。基准 odds 是 \\(0.2/0.8=0.25\\)。模型在 log odds 上相加，在 odds 上相乘。",
+      "examples": [
+        "sta313-final-2"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "换基准与联合检验",
+      "recognize": "For three nominal alternatives with A as baseline, the B/A and C/A logits are \\(0.2+0.8x\\) and \\(-0.4+0.3x\\). Find B/C odds at x=2 and test the overall x effect given a deviance drop of 8.",
+      "method": "两条 logit 相减；整体检验数新增斜率",
+      "steps": [
+        "代 x=2 得 1.8 和 0.2。相减时 A 在比值中消掉，故 \\(\\log(p_B/p_C)=1.6\\)。",
+        "取指数得到 \\(e^{1.6}=4.953\\)。整体零假设要求两条方程的 x 斜率都为零。",
+        "同样本嵌套模型下，似然比统计量为 8，自由度 2，尾概率 \\(e^{-4}=0.0183\\)。",
+        "B/C odds 约 4.95，5% 下拒绝整体零假设。"
+      ],
+      "pitfall": "容易误选「相加两个基准 logit」。代 x=2 得 1.8 和 0.2。相减时 A 在比值中消掉，故 \\(\\log(p_B/p_C)=1.6\\)。",
+      "examples": [
+        "sta313-final-3"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "有序模型的预测与放宽约束",
+      "recognize": "In a three-level ordinal model, the cumulative logits are −0.8 and 0.4 at a patient profile. Find the most likely category. How many extra slopes are needed to free one common slope across the cutpoints?",
+      "method": "先恢复三类概率，再数受约束的斜率",
+      "steps": [
+        "累积概率为 \\(L(-0.8)=0.3100\\) 与 \\(L(0.4)=0.5987\\)。",
+        "三类分别为 0.3100、\\(0.5987-0.3100=0.2887\\)、\\(1-0.5987=0.4013\\)，故第三类最大。",
+        "两切点原来共用 1 个斜率，解除后有 2 个，差为 1。只对这个因素检验时比较相差 1 个参数的嵌套模型。",
+        "第三类，额外 1 个斜率。"
+      ],
+      "pitfall": "容易误选「按最大累积概率决定类别」。累积概率为 \\(L(-0.8)=0.3100\\) 与 \\(L(0.4)=0.5987\\)。",
+      "examples": [
+        "sta313-final-4"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "率比置信区间与 offset",
+      "recognize": "A Poisson rate model gives a slope of −0.20 with SE 0.08. Find a 95% rate ratio interval for a 3-unit change. Does doubling exposure alter that rate ratio?",
+      "method": "先在 log 尺度上同步放大系数和标准误",
+      "steps": [
+        "三单位的 log 率比估计为 \\(3(-0.20)=-0.60\\)，标准误为 \\(3(0.08)=0.24\\)。",
+        "区间为 \\(-0.60\\pm1.96(0.24)=[-1.0704,-0.1296]\\)。",
+        "逐端点取指数得 \\([0.343,0.878]\\)。暴露时间翻倍会使同样条件下期望计数翻倍，单位暴露率保持相同。",
+        "率比约 0.549，区间约 [0.343, 0.878]。"
+      ],
+      "pitfall": "容易误选「将指数化后的率比直接加减 1.96 个原 SE」。三单位的 log 率比估计为 \\(3(-0.20)=-0.60\\)，标准误为 \\(3(0.08)=0.24\\)。",
+      "examples": [
+        "sta313-final-5"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "根节点误差与相对误差",
+      "recognize": "The root misclassifies 90 of 300 cases. A subtree has relative error 0.6, CV relative error .8 and 4 leaves. Compute both error rates and the cost with a .01 penalty per leaf on the training error rate.",
+      "method": "先还原根节点错误率，再分别乘相对误差",
+      "steps": [
+        "根节点错误率 \\(90/300=0.30\\)。训练相对误差是相对根节点，所以训练错误率 \\(0.30(0.6)=0.18\\)。",
+        "交叉验证错误率 \\(0.30(0.8)=0.24\\)，两者均已换回概率单位。",
+        "题设指定惩罚按叶子数算，故 \\(0.18+4(0.01)=0.22\\)。",
+        "训练错误率 18%，CV 错误率 24%，代价 0.22。"
+      ],
+      "pitfall": "容易误选「把相对误差 0.6 当成 60% 的绝对错误率」。根节点错误率 \\(90/300=0.30\\)。训练相对误差是相对根节点，所以训练错误率 \\(0.30(0.6)=0.18\\)。",
+      "examples": [
+        "sta313-final-6"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "核密度估计与带宽",
+      "recognize": "With observations 0, 1, 3 and uniform kernel \\(K(z)=\\mathbf1_{[-1,1]}(z)/2\\), compute the KDE at 0.5 for h=1 and h=3. Prove normalization for a general probability kernel.",
+      "method": "算落入窗口的个数，除以样本数和窗口宽度",
+      "steps": [
+        "\\(\\hat f_h(x)=\\sum_i K((x-x_i)/h)/(nh)\\)。当 h=1，窗口 [−0.5,1.5] 内有两个点，故 \\(2/(2\\cdot3\\cdot1)=1/3\\)。",
+        "当 h=3，三个点都落入，得 \\(3/(2\\cdot3\\cdot3)=1/6\\)。带宽增大使单个凸起变宽、变矮。",
+        "一般地设 \\(z=(x-x_i)/h\\)，则 \\(dx=h\\,dz\\)，每项积分为 \\(1/n\\)。n 项之和为 1，非负性由核保证。",
+        "分别为 1/3 与 1/6。正带宽、非负且积分为 1 的核给出合法密度。"
+      ],
+      "pitfall": "容易误选「忽略每个核前的 1/h」。\\(\\hat f_h(x)=\\sum_i K((x-x_i)/h)/(nh)\\)。当 h=1，窗口 [−0.5,1.5] 内有两个点，故 \\(2/(2\\cdot3\\cdot1)=1/3\\)。",
+      "examples": [
+        "sta313-final-7"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "从 Bernoulli 密度认出 canonical link",
+      "recognize": "For a Bernoulli response with success probability p in (0,1), find the natural parameter and verify its mean and variance from the cumulant.",
+      "method": "取对数后把所有含 y 的项合成一项",
+      "steps": [
+        "从 \\(p^y(1-p)^{1-y}\\) 得 \\(\\log f=y\\log[p/(1-p)]+\\log(1-p)\\)。所以 \\(\\eta=\\log[p/(1-p)]\\)。",
+        "由 \\(p=e^\\eta/(1+e^\\eta)\\) 得 \\(\\log(1-p)=-\\log(1+e^\\eta)\\)，故 \\(A(\\eta)=\\log(1+e^\\eta)\\)。",
+        "一次导数 \\(A'=e^\\eta/(1+e^\\eta)=p\\)，二次导数 \\(A''=e^\\eta/(1+e^\\eta)^2=p(1-p)\\)。"
+      ],
+      "pitfall": "把 log p 直接当自然参数。从 \\(p^y(1-p)^{1-y}\\) 得 \\(\\log f=y\\log[p/(1-p)]+\\log(1-p)\\)。所以 \\(\\eta=\\log[p/(1-p)]\\)。",
+      "examples": [
+        "sta313-final-8"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "分组二项的样本量与自然参数",
+      "recognize": "For \\(Y\\sim\\operatorname{Binomial}(m,p)\\) with known m and \\(0<p<1\\), find the natural parameter and the cumulant. How do they differ from Bernoulli?",
+      "method": "将组合数单独保留，提取 y 的系数",
+      "steps": [
+        "\\(\\log P(Y=y)=\\log\\binom my+y\\log p+(m-y)\\log(1-p)\\)。组合数与 p 无关，可作为基准权重。",
+        "提取 y 后得 \\(y\\log[p/(1-p)]+m\\log(1-p)\\)。代 \\(\\eta=\\log[p/(1-p)]\\) 可把后一项写成 \\(-m\\log(1+e^\\eta)\\)。",
+        "求导得 \\(A'=mp,A''=mp(1-p)\\)。当 m=1 时退化为单个 Bernoulli。"
+      ],
+      "pitfall": "将 m 放入 logit 的定义。\\(\\log P(Y=y)=\\log\\binom my+y\\log p+(m-y)\\log(1-p)\\)。组合数与 p 无关，可作为基准权重。",
+      "examples": [
+        "sta313-final-9"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "Poisson 个体偏差与零计数",
+      "recognize": "For observed counts 0 and 4 with fitted means 1 and 2, calculate their combined Poisson deviance contribution. State the sign of each deviance residual.",
+      "method": "逐条代入 deviance 并先处理零计数的极限",
+      "steps": [
+        "单项为 \\(D_i=2[y_i\\log(y_i/\\mu_i)-(y_i-\\mu_i)]\\)。因 \\(y\\log y\\to0\\)，零计数项为 \\(2[0-(0-1)]=2\\)。",
+        "第二项为 \\(2[4\\log2-(4-2)]=8\\log2-4\\)，约 1.545。",
+        "残差符号由 \\(y_i-\\mu_i\\) 决定，第一项负，第二项正。总和为 \\(2+(8\\log2-4)\\)。"
+      ],
+      "pitfall": "看到 log 0 就删除该观测。单项为 \\(D_i=2[y_i\\log(y_i/\\mu_i)-(y_i-\\mu_i)]\\)。因 \\(y\\log y\\to0\\)，零计数项为 \\(2[0-(0-1)]=2\\)。",
+      "examples": [
+        "sta313-final-10"
+      ]
+    },
+    {
+      "week": "final",
+      "title": "衡量一个特征的重要性",
+      "recognize": "In one OOB sample, a classifier makes 9 errors out of 60. After permuting a single feature it makes 15. Compute the error increase and explain how it differs from impurity importance.",
+      "method": "在同一批 OOB 观测上比较打乱特征前后的错误率",
+      "steps": [
+        "原错误率 \\(9/60=0.15\\)，打乱该特征后为 \\(15/60=0.25\\)。同一批样本消除了两个分母不同的问题。",
+        "变化为 \\(0.25-0.15=0.10\\)，即错误率增加 10 个百分点。实际森林按各树汇总，有的软件会再做标准化。",
+        "Gini 重要性累计训练分裂带来的加权不纯度下降。若两个特征高度相关，打乱一个后另一个仍能提供信息，置换影响可能偏小。"
+      ],
+      "pitfall": "把打乱后的错误率直接当作下降幅度。原错误率 \\(9/60=0.15\\)，打乱该特征后为 \\(15/60=0.25\\)。同一批样本消除了两个分母不同的问题。",
+      "examples": [
+        "sta313-final-11"
       ]
     }
   ],
@@ -1161,6 +1582,731 @@
       "method": "factor/relevel 定基准，multinom 联合拟合，probs 与 class 输出分开。",
       "choices": null,
       "reason": null
+    },
+    {
+      "week": 5,
+      "id": "sta313-5-1",
+      "title": "从累计概率还原单类概率",
+      "source": "Class 6 · 累积概率 · 题型改编",
+      "question": "For ordered levels 1, 2, 3, let \\(\\operatorname{logit}P(Y\\le j)=\\alpha_j-\\eta\\), with cutpoints −1 and 1 and \\(\\eta=0\\). Find the three probabilities.",
+      "answer": "约为 0.269、0.462、0.269。",
+      "steps": [
+        "令 \\(L(z)=1/(1+e^{-z})\\)。第一条界线给 \\(P(Y\\le1)=L(-1)=0.26894\\)。",
+        "第二条给 \\(P(Y\\le2)=L(1)=0.73106\\)。中间一类的概率为 \\(0.73106-0.26894=0.46212\\)。",
+        "最后一类为 \\(1-0.73106=0.26894\\)。相加为 1，且两端对称。"
+      ],
+      "method": "先算两个累积概率，再相减",
+      "choices": [
+        {
+          "text": "先算两个累积概率，再相减",
+          "correct": true
+        },
+        {
+          "text": "将第二个累计值当作中间一类概率",
+          "correct": false
+        },
+        {
+          "text": "对两个阈值做 softmax",
+          "correct": false
+        }
+      ],
+      "reason": "令 \\(L(z)=1/(1+e^{-z})\\)。第一条界线给 \\(P(Y\\le1)=L(-1)=0.26894\\)。 第二条给 \\(P(Y\\le2)=L(1)=0.73106\\)。中间一类的概率为 \\(0.73106-0.26894=0.46212\\)。"
+    },
+    {
+      "week": 5,
+      "id": "sta313-5-2",
+      "title": "系数正负与 odds 的方向",
+      "source": "Class 6 · Proportional odds · 题型改编",
+      "question": "If \\(\\operatorname{logit}P(Y\\le j)=\\alpha_j-0.6x\\), what happens to the odds of exceeding each cutpoint when x increases by two?",
+      "answer": "在任一切点以上的 odds 均变为原来的约 3.32 倍。",
+      "steps": [
+        "低等级一侧的 log odds 为 \\(\\alpha_j-0.6x\\)。取补事件会倒转 odds，故高等级 log odds 为 \\(0.6x-\\alpha_j\\)。",
+        "x 增加 2 后差值为 \\(0.6(x+2)-0.6x=1.2\\)，阈值项抵消。",
+        "取指数得到 \\(e^{1.2}=3.3201\\)。每个切点共用斜率，因此倍率相同。"
+      ],
+      "method": "先把事件改到高等级一侧，再指数化",
+      "choices": [
+        {
+          "text": "先把事件改到高等级一侧，再指数化",
+          "correct": true
+        },
+        {
+          "text": "直接把 0.6 当作概率增加量",
+          "correct": false
+        },
+        {
+          "text": "沿用低等级事件的负号解释高等级",
+          "correct": false
+        }
+      ],
+      "reason": "低等级一侧的 log odds 为 \\(\\alpha_j-0.6x\\)。取补事件会倒转 odds，故高等级 log odds 为 \\(0.6x-\\alpha_j\\)。 x 增加 2 后差值为 \\(0.6(x+2)-0.6x=1.2\\)，阈值项抵消。"
+    },
+    {
+      "week": 5,
+      "id": "sta313-5-3",
+      "title": "切点、参数数目与平行斜率",
+      "source": "Final Review I · 模型结构 · 题型改编",
+      "question": "For five ordered levels and three scalar predictors, compare the parameter counts for proportional odds and a baseline multinomial logit. Why omit a separate intercept in the former?",
+      "answer": "有序模型 7 个，自由基准多项模型 16 个。",
+      "steps": [
+        "五等级有四个累积切点，共享三个斜率，合计 \\(4+3=7\\)。",
+        "若额外写截距 b，预测式 \\(\\alpha_j-b-x^T\\beta\\) 在所有切点和 b 同加常数时保持不变，参数无法唯一识别。",
+        "基准多项模型有四条方程，每条单独估计截距及三个斜率，合计 \\(4(1+3)=16\\)。"
+      ],
+      "method": "先数切点，再判断斜率是否共享",
+      "choices": [
+        {
+          "text": "先数切点，再判断斜率是否共享",
+          "correct": true
+        },
+        {
+          "text": "给每个切点再配一个截距",
+          "correct": false
+        },
+        {
+          "text": "两种模型都只估一组斜率",
+          "correct": false
+        }
+      ],
+      "reason": "五等级有四个累积切点，共享三个斜率，合计 \\(4+3=7\\)。 若额外写截距 b，预测式 \\(\\alpha_j-b-x^T\\beta\\) 在所有切点和 b 同加常数时保持不变，参数无法唯一识别。"
+    },
+    {
+      "week": 6,
+      "id": "sta313-6-1",
+      "title": "Poisson 指数族与 score",
+      "source": "Final Review II · 均值与似然 · 题型改编",
+      "question": "For independent Poisson counts with \\(\\log\\mu_i=x_i^T\\beta\\), derive the score and Hessian. Solve the intercept-only model for counts 1, 2, 6.",
+      "answer": "\\(\\hat\\beta_0=\\log 3\\)，拟合均值为 3。",
+      "steps": [
+        "\\(\\ell=\\sum_i[y_ix_i^T\\beta-e^{x_i^T\\beta}-\\log(y_i!)]\\)。因为 \\(d e^z/dz=e^z\\)，对每个系数求导都带出相应自变量。",
+        "得 \\(U=X^T(y-\\mu)\\)，再求导得 \\(H=-X^T\\operatorname{diag}(\\mu_i)X\\)。",
+        "只有截距时 \\(9-3e^{\\beta_0}=0\\)，所以 \\(e^{\\hat\\beta_0}=3\\)，二阶导为 −9。"
+      ],
+      "method": "展开 log likelihood 后用链式法则",
+      "choices": [
+        {
+          "text": "展开 log likelihood 后用链式法则",
+          "correct": true
+        },
+        {
+          "text": "把样本均值直接当 log 截距",
+          "correct": false
+        },
+        {
+          "text": "把 Poisson 的方差设为固定常数",
+          "correct": false
+        }
+      ],
+      "reason": "\\(\\ell=\\sum_i[y_ix_i^T\\beta-e^{x_i^T\\beta}-\\log(y_i!)]\\)。因为 \\(d e^z/dz=e^z\\)，对每个系数求导都带出相应自变量。 得 \\(U=X^T(y-\\mu)\\)，再求导得 \\(H=-X^T\\operatorname{diag}(\\mu_i)X\\)。"
+    },
+    {
+      "week": 6,
+      "id": "sta313-6-2",
+      "title": "暴露量、率与计数",
+      "source": "Final Review II · Offset · 题型改编",
+      "question": "A log-rate model is \\(\\log(\\mu/E)=-3+0.4x\\). Compare groups \\((E,x)=(100,0),(200,1)\\). Find fitted counts and rate ratio.",
+      "answer": "期望计数约 4.98 与 14.85，率比约 1.49。",
+      "steps": [
+        "移项得 \\(\\log\\mu=\\log E-3+0.4x\\)。因此先求单位暴露率，再乘 E。",
+        "第一组 \\(100e^{-3}=4.979\\)，第二组 \\(200e^{-2.6}=14.855\\)。",
+        "率比为 \\(e^{0.4}=1.492\\)。计数比还要乘暴露量比 \\(200/100=2\\)，故为 2.984。"
+      ],
+      "method": "把 log exposure 作为系数固定为 1 的 offset",
+      "choices": [
+        {
+          "text": "把 log exposure 作为系数固定为 1 的 offset",
+          "correct": true
+        },
+        {
+          "text": "把暴露量当成需要自由估计的普通斜率",
+          "correct": false
+        },
+        {
+          "text": "直接将计数比解释为率比",
+          "correct": false
+        }
+      ],
+      "reason": "移项得 \\(\\log\\mu=\\log E-3+0.4x\\)。因此先求单位暴露率，再乘 E。 第一组 \\(100e^{-3}=4.979\\)，第二组 \\(200e^{-2.6}=14.855\\)。"
+    },
+    {
+      "week": 6,
+      "id": "sta313-6-3",
+      "title": "嵌套模型与残差拟合优度",
+      "source": "Final Review II · Deviance · 题型改编",
+      "question": "Nested Poisson fits on the same observations give deviances 52 and 40, with residual df 32 and 30. Test the added terms at 5% and distinguish goodness of fit.",
+      "answer": "新增项显著。绝对拟合优度检验在 5% 下未拒绝。",
+      "steps": [
+        "在简化模型成立并满足常规大样本条件时，差 \\(52-40=12\\) 近似服从 \\(\\chi^2_{32-30}\\)。",
+        "自由度为 2，尾概率 \\(e^{-12/2}\\approx0.00248\\)，拒绝新增系数同时为零。",
+        "绝对拟合优度则比较 40 与 30 自由度的卡方，在该近似适用时尾概率约 0.105。两个问题使用的基准不同。"
+      ],
+      "method": "先算两模型差，再分别确定自由度",
+      "choices": [
+        {
+          "text": "先算两模型差，再分别确定自由度",
+          "correct": true
+        },
+        {
+          "text": "用完整模型残差自由度检验差值",
+          "correct": false
+        },
+        {
+          "text": "把 deviance 降低当作必然显著",
+          "correct": false
+        }
+      ],
+      "reason": "在简化模型成立并满足常规大样本条件时，差 \\(52-40=12\\) 近似服从 \\(\\chi^2_{32-30}\\)。 自由度为 2，尾概率 \\(e^{-12/2}\\approx0.00248\\)，拒绝新增系数同时为零。"
+    },
+    {
+      "week": 6,
+      "id": "sta313-6-4",
+      "title": "过度离散如何修正标准误",
+      "source": "Final Review II · Quasi-Poisson · 题型改编",
+      "question": "Pearson's statistic is 180 on 80 residual df. Given slope 0.30 and Poisson SE 0.12, find the quasi-Poisson SE and decide significance at 5%.",
+      "answer": "修正后双侧检验在 5% 下不显著。",
+      "steps": [
+        "\\(\\hat\\phi=180/80=2.25\\)，提示条件方差超过均值。相同均值模型的系数估计保留。",
+        "协方差乘 2.25，所以标准误乘 \\(\\sqrt{2.25}=1.5\\)，新标准误 \\(0.12(1.5)=0.18\\)。",
+        "统计量由 2.50 变成 \\(0.30/0.18=1.67\\)，小于 \\(t_{0.975,80}\\approx1.99\\)。"
+      ],
+      "method": "先求离散系数，再按平方根放大标准误",
+      "choices": [
+        {
+          "text": "先求离散系数，再按平方根放大标准误",
+          "correct": true
+        },
+        {
+          "text": "把标准误直接乘 2.25",
+          "correct": false
+        },
+        {
+          "text": "把斜率也除以离散系数",
+          "correct": false
+        }
+      ],
+      "reason": "\\(\\hat\\phi=180/80=2.25\\)，提示条件方差超过均值。相同均值模型的系数估计保留。 协方差乘 2.25，所以标准误乘 \\(\\sqrt{2.25}=1.5\\)，新标准误 \\(0.12(1.5)=0.18\\)。"
+    },
+    {
+      "week": 6,
+      "id": "sta313-6-5",
+      "title": "二次趋势的峰值与逐年倍率",
+      "source": "Final Review II · 计数趋势 · 题型改编",
+      "question": "For \\(\\log\\mu(x)=2+0.4x-0.02x^2\\) with constant exposure, find the peak and the ratio from year 10 to 11.",
+      "answer": "峰值在 10，下一年下降约 1.98%。",
+      "steps": [
+        "\\(d\\log\\mu/dx=0.4-0.04x\\)，令它为零得 x=10。二阶导数为负且指数递增，所以均值也在此最大。",
+        "一年差为 \\(0.4-0.02[(x+1)^2-x^2]=0.38-0.04x\\)。",
+        "在 10 代入得 −0.02，再取指数 \\(e^{-0.02}=0.9802\\)。"
+      ],
+      "method": "求导找连续峰值，用有限差分算一年变化",
+      "choices": [
+        {
+          "text": "求导找连续峰值，用有限差分算一年变化",
+          "correct": true
+        },
+        {
+          "text": "用峰值处导数零推出下一年均值相同",
+          "correct": false
+        },
+        {
+          "text": "忽略平方项直接取 exp(0.4)",
+          "correct": false
+        }
+      ],
+      "reason": "\\(d\\log\\mu/dx=0.4-0.04x\\)，令它为零得 x=10。二阶导数为负且指数递增，所以均值也在此最大。 一年差为 \\(0.4-0.02[(x+1)^2-x^2]=0.38-0.04x\\)。"
+    },
+    {
+      "week": 7,
+      "id": "sta313-7-1",
+      "title": "加权 Gini 降幅",
+      "source": "Final Review III · Recursive splitting · 题型改编",
+      "question": "A node contains 6 positives and 4 negatives. Its children contain (4,0) and (2,4). Compute the decrease in Gini impurity.",
+      "answer": "降幅为 \\(0.48-4/15\\approx0.2133\\)。",
+      "steps": [
+        "父节点 \\(1-0.6^2-0.4^2=0.48\\)。左节点纯净，Gini 为 0。",
+        "右节点比例为 \\(1/3,2/3\\)，故 \\(G_R=1-1/9-4/9=4/9\\)。",
+        "子节点加权为 \\(0.4(0)+0.6(4/9)=4/15\\)，由父节点减去它。"
+      ],
+      "method": "先算各节点比例，再按子节点人数加权",
+      "choices": [
+        {
+          "text": "先算各节点比例，再按子节点人数加权",
+          "correct": true
+        },
+        {
+          "text": "两个子节点一律等权",
+          "correct": false
+        },
+        {
+          "text": "只比较左右节点谁的 Gini 更小",
+          "correct": false
+        }
+      ],
+      "reason": "父节点 \\(1-0.6^2-0.4^2=0.48\\)。左节点纯净，Gini 为 0。 右节点比例为 \\(1/3,2/3\\)，故 \\(G_R=1-1/9-4/9=4/9\\)。"
+    },
+    {
+      "week": 7,
+      "id": "sta313-7-2",
+      "title": "交叉验证与 1-SE 规则",
+      "source": "Final Review III · Pruning · 题型改编",
+      "question": "Trees with 2, 4, 8 leaves have CV errors .24, .21, .20. The SE at the minimum is .015. Select trees by both rules.",
+      "answer": "最小误差选 8 叶，1-SE 选 4 叶。",
+      "steps": [
+        "最低值 0.20 对应 8 叶，最小误差法直接选择它。",
+        "计算容许上界 \\(0.20+0.015=0.215\\)，4 叶与 8 叶符合，2 叶超过上界。",
+        "在合格者中取叶子最少的 4 叶。这与增大 \\(R(T)+\\alpha\\lvert T\\rvert\\) 中的复杂度惩罚方向一致。"
+      ],
+      "method": "用最小误差那行的标准误建立上界",
+      "choices": [
+        {
+          "text": "用最小误差那行的标准误建立上界",
+          "correct": true
+        },
+        {
+          "text": "对每棵树用各自的误差加一次 SE",
+          "correct": false
+        },
+        {
+          "text": "在容许范围中选最复杂的树",
+          "correct": false
+        }
+      ],
+      "reason": "最低值 0.20 对应 8 叶，最小误差法直接选择它。 计算容许上界 \\(0.20+0.015=0.215\\)，4 叶与 8 叶符合，2 叶超过上界。"
+    },
+    {
+      "week": 7,
+      "id": "sta313-7-3",
+      "title": "混淆矩阵中的分母",
+      "source": "Final Review III · Classification · 题型改编",
+      "question": "A classifier gives TP=36, FN=4, FP=12, TN=48. Find accuracy, sensitivity, specificity and precision.",
+      "answer": "依次为 84%、90%、80%、75%。",
+      "steps": [
+        "总数为 100，正确数 \\(36+48=84\\)。实际正类为 \\(36+4=40\\)，所以 sensitivity 为 \\(36/40\\)。",
+        "实际负类为 \\(48+12=60\\)，所以 specificity 为 \\(48/60\\)。",
+        "预测正类为 \\(36+12=48\\)，故 precision 为 \\(36/48\\)。"
+      ],
+      "method": "先圈出实际正类、实际负类与预测正类",
+      "choices": [
+        {
+          "text": "先圈出实际正类、实际负类与预测正类",
+          "correct": true
+        },
+        {
+          "text": "用预测正类作 sensitivity 的分母",
+          "correct": false
+        },
+        {
+          "text": "把 specificity 写成 1−sensitivity",
+          "correct": false
+        }
+      ],
+      "reason": "总数为 100，正确数 \\(36+48=84\\)。实际正类为 \\(36+4=40\\)，所以 sensitivity 为 \\(36/40\\)。 实际负类为 \\(48+12=60\\)，所以 specificity 为 \\(48/60\\)。"
+    },
+    {
+      "week": 8,
+      "id": "sta313-8-1",
+      "title": "OOB 投票与抽样概率",
+      "source": "Final Review III · Bagging · 题型改编",
+      "question": "For a bootstrap sample of size n from n cases, find the omission probability for one case. Which trees may predict that case for OOB evaluation?",
+      "answer": "约 \\(e^{-1}=36.8\\%\\) 的树可为该个体做 OOB 评估。",
+      "steps": [
+        "一次有放回抽取避开该观测的概率为 \\(1-1/n\\)。",
+        "独立抽 n 次，概率为 \\((1-1/n)^n\\)。取对数得 \\(n\\log(1-1/n)\\to-1\\)。",
+        "对每个个体，只汇总训练时没抽到它的树的预测，再与真实类别比较，最后对个体汇总误差。"
+      ],
+      "method": "逐次计算未抽中概率，再限定可投票的树",
+      "choices": [
+        {
+          "text": "逐次计算未抽中概率，再限定可投票的树",
+          "correct": true
+        },
+        {
+          "text": "把所有训练树一起投票当 OOB",
+          "correct": false
+        },
+        {
+          "text": "把每次未抽中的概率直接当整棵树的遗漏率",
+          "correct": false
+        }
+      ],
+      "reason": "一次有放回抽取避开该观测的概率为 \\(1-1/n\\)。 独立抽 n 次，概率为 \\((1-1/n)^n\\)。取对数得 \\(n\\log(1-1/n)\\to-1\\)。"
+    },
+    {
+      "week": 8,
+      "id": "sta313-8-2",
+      "title": "mtry 与树间相关性",
+      "source": "Final Review III · Random forests · 题型改编",
+      "question": "A classification forest uses p=9 predictors and mtry=3. Compare it with bagging and explain what 70 positive votes out of 100 mean.",
+      "answer": "每个分裂点选 3 个候选，正类投票占 70%。",
+      "steps": [
+        "传统 bagging 每次可用全部 9 个变量。这里每次只随机抽 3 个候选，属于分类随机森林，符合常用的平方根规则。",
+        "强特征有时不在候选集中，可降低树间相关性。若各树方差相同且相关为 \\(\\rho\\)，平均方差是 \\(\\sigma^2[\\rho+(1-\\rho)/B]\\)。",
+        "正类票占 \\(70/100=0.70\\)。若阈值为 0.5，则判正；票数比例的校准需另外检查。"
+      ],
+      "method": "每次分裂时看候选特征数，再解释投票比例",
+      "choices": [
+        {
+          "text": "每次分裂时看候选特征数，再解释投票比例",
+          "correct": true
+        },
+        {
+          "text": "把 mtry 解释成总树数",
+          "correct": false
+        },
+        {
+          "text": "把 mtry 当每棵树的叶子上限",
+          "correct": false
+        }
+      ],
+      "reason": "传统 bagging 每次可用全部 9 个变量。这里每次只随机抽 3 个候选，属于分类随机森林，符合常用的平方根规则。 强特征有时不在候选集中，可降低树间相关性。若各树方差相同且相关为 \\(\\rho\\)，平均方差是 \\(\\sigma^2[\\rho+(1-\\rho)/B]\\)。"
+    },
+    {
+      "week": 8,
+      "id": "sta313-8-3",
+      "title": "平方损失下的逐轮残差",
+      "source": "Final Review III · Boosting · 题型改编",
+      "question": "At one observation y=8 and the current fit is 5. A regression tree predicts a residual of 2. With learning rate .1, find the next fit and residual.",
+      "answer": "新拟合值为 5.2，新残差为 2.8。",
+      "steps": [
+        "平方损失下当前残差为 \\(8-5=3\\)。树在这个位置预测的修正为 2。",
+        "本轮只走 \\(0.1\\times2=0.2\\)，得到 \\(5+0.2=5.2\\)。",
+        "重新算残差 \\(8-5.2=2.8\\)，供下一轮拟合。更新方向由前一轮误差决定。"
+      ],
+      "method": "将新树的预测乘学习率再累加",
+      "choices": [
+        {
+          "text": "将新树的预测乘学习率再累加",
+          "correct": true
+        },
+        {
+          "text": "把所有树结果简单取平均",
+          "correct": false
+        },
+        {
+          "text": "直接用树的预测替换原拟合值",
+          "correct": false
+        }
+      ],
+      "reason": "平方损失下当前残差为 \\(8-5=3\\)。树在这个位置预测的修正为 2。 本轮只走 \\(0.1\\times2=0.2\\)，得到 \\(5+0.2=5.2\\)。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-1",
+      "title": "从指数分布找自然参数",
+      "source": "Final Review I · 指数族 · 分布变式",
+      "question": "Let Y be exponential with mean \\(\\mu\\). Express its density as a natural exponential family and recover the first two moments.",
+      "answer": "自然参数为 \\(-1/\\mu\\)，均值为 \\(\\mu\\)，方差为 \\(\\mu^2\\)。",
+      "steps": [
+        "\\(\\log f=-\\log\\mu-y/\\mu\\)，所以 \\(\\theta=-1/\\mu<0\\)。",
+        "由于 \\(1/\\mu=-\\theta\\)，得到 \\(\\log f=y\\theta+\\log(-\\theta)\\)，所以 \\(A(\\theta)=-\\log(-\\theta)\\)。",
+        "求导得 \\(A'=-1/\\theta=\\mu\\)，\\(A''=1/\\theta^2=\\mu^2\\)。这里离散系数为 1。"
+      ],
+      "method": "令 y 的系数为自然参数，将剩余项写成负的累积函数",
+      "choices": [
+        {
+          "text": "令 y 的系数为自然参数，将剩余项写成负的累积函数",
+          "correct": true
+        },
+        {
+          "text": "将速率直接当作正的自然参数",
+          "correct": false
+        },
+        {
+          "text": "用 Poisson 的均值方差关系",
+          "correct": false
+        }
+      ],
+      "reason": "\\(\\log f=-\\log\\mu-y/\\mu\\)，所以 \\(\\theta=-1/\\mu<0\\)。 由于 \\(1/\\mu=-\\theta\\)，得到 \\(\\log f=y\\theta+\\log(-\\theta)\\)，所以 \\(A(\\theta)=-\\log(-\\theta)\\)。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-2",
+      "title": "从基准 odds 回到预测概率",
+      "source": "Final Review I · Binary · 题型改编",
+      "question": "For a binary response the baseline event probability is 0.20. Two independent additive terms on the logit scale have odds ratios 2 and 3, with no interaction. Find the new probability and classify at .65.",
+      "answer": "概率 0.60，预测负类。",
+      "steps": [
+        "基准 odds 是 \\(0.2/0.8=0.25\\)。模型在 log odds 上相加，在 odds 上相乘。",
+        "新 odds 是 \\(0.25\\times2\\times3=1.5\\)，令 \\(p/(1-p)=1.5\\)，得到 \\(2.5p=1.5\\)。",
+        "故 p 为 0.60，比阈值 0.65 小，判负。"
+      ],
+      "method": "先换成 odds，乘两个倍率，再换回概率",
+      "choices": [
+        {
+          "text": "先换成 odds，乘两个倍率，再换回概率",
+          "correct": true
+        },
+        {
+          "text": "把概率直接乘六",
+          "correct": false
+        },
+        {
+          "text": "把大于 1 的 odds 直接当概率",
+          "correct": false
+        }
+      ],
+      "reason": "基准 odds 是 \\(0.2/0.8=0.25\\)。模型在 log odds 上相加，在 odds 上相乘。 新 odds 是 \\(0.25\\times2\\times3=1.5\\)，令 \\(p/(1-p)=1.5\\)，得到 \\(2.5p=1.5\\)。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-3",
+      "title": "换基准与联合检验",
+      "source": "Final Review I · Multinomial · 题型改编",
+      "question": "For three nominal alternatives with A as baseline, the B/A and C/A logits are \\(0.2+0.8x\\) and \\(-0.4+0.3x\\). Find B/C odds at x=2 and test the overall x effect given a deviance drop of 8.",
+      "answer": "B/C odds 约 4.95，5% 下拒绝整体零假设。",
+      "steps": [
+        "代 x=2 得 1.8 和 0.2。相减时 A 在比值中消掉，故 \\(\\log(p_B/p_C)=1.6\\)。",
+        "取指数得到 \\(e^{1.6}=4.953\\)。整体零假设要求两条方程的 x 斜率都为零。",
+        "同样本嵌套模型下，似然比统计量为 8，自由度 2，尾概率 \\(e^{-4}=0.0183\\)。"
+      ],
+      "method": "两条 logit 相减；整体检验数新增斜率",
+      "choices": [
+        {
+          "text": "两条 logit 相减；整体检验数新增斜率",
+          "correct": true
+        },
+        {
+          "text": "相加两个基准 logit",
+          "correct": false
+        },
+        {
+          "text": "只检验 B 对 A 的一个系数",
+          "correct": false
+        }
+      ],
+      "reason": "代 x=2 得 1.8 和 0.2。相减时 A 在比值中消掉，故 \\(\\log(p_B/p_C)=1.6\\)。 取指数得到 \\(e^{1.6}=4.953\\)。整体零假设要求两条方程的 x 斜率都为零。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-4",
+      "title": "有序模型的预测与放宽约束",
+      "source": "Final Review I · Ordinal · 题型改编",
+      "question": "In a three-level ordinal model, the cumulative logits are −0.8 and 0.4 at a patient profile. Find the most likely category. How many extra slopes are needed to free one common slope across the cutpoints?",
+      "answer": "第三类，额外 1 个斜率。",
+      "steps": [
+        "累积概率为 \\(L(-0.8)=0.3100\\) 与 \\(L(0.4)=0.5987\\)。",
+        "三类分别为 0.3100、\\(0.5987-0.3100=0.2887\\)、\\(1-0.5987=0.4013\\)，故第三类最大。",
+        "两切点原来共用 1 个斜率，解除后有 2 个，差为 1。只对这个因素检验时比较相差 1 个参数的嵌套模型。"
+      ],
+      "method": "先恢复三类概率，再数受约束的斜率",
+      "choices": [
+        {
+          "text": "先恢复三类概率，再数受约束的斜率",
+          "correct": true
+        },
+        {
+          "text": "按最大累积概率决定类别",
+          "correct": false
+        },
+        {
+          "text": "把两条截距也当新增参数",
+          "correct": false
+        }
+      ],
+      "reason": "累积概率为 \\(L(-0.8)=0.3100\\) 与 \\(L(0.4)=0.5987\\)。 三类分别为 0.3100、\\(0.5987-0.3100=0.2887\\)、\\(1-0.5987=0.4013\\)，故第三类最大。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-5",
+      "title": "率比置信区间与 offset",
+      "source": "Final Review II · Poisson · 题型改编",
+      "question": "A Poisson rate model gives a slope of −0.20 with SE 0.08. Find a 95% rate ratio interval for a 3-unit change. Does doubling exposure alter that rate ratio?",
+      "answer": "率比约 0.549，区间约 [0.343, 0.878]。",
+      "steps": [
+        "三单位的 log 率比估计为 \\(3(-0.20)=-0.60\\)，标准误为 \\(3(0.08)=0.24\\)。",
+        "区间为 \\(-0.60\\pm1.96(0.24)=[-1.0704,-0.1296]\\)。",
+        "逐端点取指数得 \\([0.343,0.878]\\)。暴露时间翻倍会使同样条件下期望计数翻倍，单位暴露率保持相同。"
+      ],
+      "method": "先在 log 尺度上同步放大系数和标准误",
+      "choices": [
+        {
+          "text": "先在 log 尺度上同步放大系数和标准误",
+          "correct": true
+        },
+        {
+          "text": "将指数化后的率比直接加减 1.96 个原 SE",
+          "correct": false
+        },
+        {
+          "text": "改成 3 单位时只放大系数",
+          "correct": false
+        }
+      ],
+      "reason": "三单位的 log 率比估计为 \\(3(-0.20)=-0.60\\)，标准误为 \\(3(0.08)=0.24\\)。 区间为 \\(-0.60\\pm1.96(0.24)=[-1.0704,-0.1296]\\)。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-6",
+      "title": "根节点误差与相对误差",
+      "source": "Final Review III · 树模型 · 题型改编",
+      "question": "The root misclassifies 90 of 300 cases. A subtree has relative error 0.6, CV relative error .8 and 4 leaves. Compute both error rates and the cost with a .01 penalty per leaf on the training error rate.",
+      "answer": "训练错误率 18%，CV 错误率 24%，代价 0.22。",
+      "steps": [
+        "根节点错误率 \\(90/300=0.30\\)。训练相对误差是相对根节点，所以训练错误率 \\(0.30(0.6)=0.18\\)。",
+        "交叉验证错误率 \\(0.30(0.8)=0.24\\)，两者均已换回概率单位。",
+        "题设指定惩罚按叶子数算，故 \\(0.18+4(0.01)=0.22\\)。"
+      ],
+      "method": "先还原根节点错误率，再分别乘相对误差",
+      "choices": [
+        {
+          "text": "先还原根节点错误率，再分别乘相对误差",
+          "correct": true
+        },
+        {
+          "text": "把相对误差 0.6 当成 60% 的绝对错误率",
+          "correct": false
+        },
+        {
+          "text": "把训练误差和 CV 误差先取平均",
+          "correct": false
+        }
+      ],
+      "reason": "根节点错误率 \\(90/300=0.30\\)。训练相对误差是相对根节点，所以训练错误率 \\(0.30(0.6)=0.18\\)。 交叉验证错误率 \\(0.30(0.8)=0.24\\)，两者均已换回概率单位。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-7",
+      "title": "核密度估计与带宽",
+      "source": "STA312 2024 Final · Q6 · 跨课补充题型",
+      "question": "With observations 0, 1, 3 and uniform kernel \\(K(z)=\\mathbf1_{[-1,1]}(z)/2\\), compute the KDE at 0.5 for h=1 and h=3. Prove normalization for a general probability kernel.",
+      "answer": "分别为 1/3 与 1/6。正带宽、非负且积分为 1 的核给出合法密度。",
+      "steps": [
+        "\\(\\hat f_h(x)=\\sum_i K((x-x_i)/h)/(nh)\\)。当 h=1，窗口 [−0.5,1.5] 内有两个点，故 \\(2/(2\\cdot3\\cdot1)=1/3\\)。",
+        "当 h=3，三个点都落入，得 \\(3/(2\\cdot3\\cdot3)=1/6\\)。带宽增大使单个凸起变宽、变矮。",
+        "一般地设 \\(z=(x-x_i)/h\\)，则 \\(dx=h\\,dz\\)，每项积分为 \\(1/n\\)。n 项之和为 1，非负性由核保证。"
+      ],
+      "method": "算落入窗口的个数，除以样本数和窗口宽度",
+      "choices": [
+        {
+          "text": "算落入窗口的个数，除以样本数和窗口宽度",
+          "correct": true
+        },
+        {
+          "text": "忽略每个核前的 1/h",
+          "correct": false
+        },
+        {
+          "text": "把密度值解释成点概率",
+          "correct": false
+        }
+      ],
+      "reason": "\\(\\hat f_h(x)=\\sum_i K((x-x_i)/h)/(nh)\\)。当 h=1，窗口 [−0.5,1.5] 内有两个点，故 \\(2/(2\\cdot3\\cdot1)=1/3\\)。 当 h=3，三个点都落入，得 \\(3/(2\\cdot3\\cdot3)=1/6\\)。带宽增大使单个凸起变宽、变矮。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-8",
+      "title": "从 Bernoulli 密度认出 canonical link",
+      "source": "Binary Practice · Q1 改编",
+      "question": "For a Bernoulli response with success probability p in (0,1), find the natural parameter and verify its mean and variance from the cumulant.",
+      "answer": "自然参数为 log odds，均值 p，方差 \\(p(1-p)\\)，故 logit 是典型链接。",
+      "steps": [
+        "从 \\(p^y(1-p)^{1-y}\\) 得 \\(\\log f=y\\log[p/(1-p)]+\\log(1-p)\\)。所以 \\(\\eta=\\log[p/(1-p)]\\)。",
+        "由 \\(p=e^\\eta/(1+e^\\eta)\\) 得 \\(\\log(1-p)=-\\log(1+e^\\eta)\\)，故 \\(A(\\eta)=\\log(1+e^\\eta)\\)。",
+        "一次导数 \\(A'=e^\\eta/(1+e^\\eta)=p\\)，二次导数 \\(A''=e^\\eta/(1+e^\\eta)^2=p(1-p)\\)。"
+      ],
+      "method": "取对数后把所有含 y 的项合成一项",
+      "choices": [
+        {
+          "text": "取对数后把所有含 y 的项合成一项",
+          "correct": true
+        },
+        {
+          "text": "把 log p 直接当自然参数",
+          "correct": false
+        },
+        {
+          "text": "对 y 求两次导数来求方差",
+          "correct": false
+        }
+      ],
+      "reason": "从 \\(p^y(1-p)^{1-y}\\) 得 \\(\\log f=y\\log[p/(1-p)]+\\log(1-p)\\)。所以 \\(\\eta=\\log[p/(1-p)]\\)。 由 \\(p=e^\\eta/(1+e^\\eta)\\) 得 \\(\\log(1-p)=-\\log(1+e^\\eta)\\)，故 \\(A(\\eta)=\\log(1+e^\\eta)\\)。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-9",
+      "title": "分组二项的样本量与自然参数",
+      "source": "Binary Practice · Q2 改编",
+      "question": "For \\(Y\\sim\\operatorname{Binomial}(m,p)\\) with known m and \\(0<p<1\\), find the natural parameter and the cumulant. How do they differ from Bernoulli?",
+      "answer": "自然参数仍是 \\(\\log[p/(1-p)]\\)，累积函数为 \\(m\\log(1+e^\\eta)\\)。",
+      "steps": [
+        "\\(\\log P(Y=y)=\\log\\binom my+y\\log p+(m-y)\\log(1-p)\\)。组合数与 p 无关，可作为基准权重。",
+        "提取 y 后得 \\(y\\log[p/(1-p)]+m\\log(1-p)\\)。代 \\(\\eta=\\log[p/(1-p)]\\) 可把后一项写成 \\(-m\\log(1+e^\\eta)\\)。",
+        "求导得 \\(A'=mp,A''=mp(1-p)\\)。当 m=1 时退化为单个 Bernoulli。"
+      ],
+      "method": "将组合数单独保留，提取 y 的系数",
+      "choices": [
+        {
+          "text": "将组合数单独保留，提取 y 的系数",
+          "correct": true
+        },
+        {
+          "text": "将 m 放入 logit 的定义",
+          "correct": false
+        },
+        {
+          "text": "将组合数也对 p 求导作为非零项",
+          "correct": false
+        }
+      ],
+      "reason": "\\(\\log P(Y=y)=\\log\\binom my+y\\log p+(m-y)\\log(1-p)\\)。组合数与 p 无关，可作为基准权重。 提取 y 后得 \\(y\\log[p/(1-p)]+m\\log(1-p)\\)。代 \\(\\eta=\\log[p/(1-p)]\\) 可把后一项写成 \\(-m\\log(1+e^\\eta)\\)。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-10",
+      "title": "Poisson 个体偏差与零计数",
+      "source": "Final Review II · 改编",
+      "question": "For observed counts 0 and 4 with fitted means 1 and 2, calculate their combined Poisson deviance contribution. State the sign of each deviance residual.",
+      "answer": "总偏差约 3.545，残差依次为 \\(-\\sqrt2\\) 和 \\(+\\sqrt{8\\log2-4}\\)。",
+      "steps": [
+        "单项为 \\(D_i=2[y_i\\log(y_i/\\mu_i)-(y_i-\\mu_i)]\\)。因 \\(y\\log y\\to0\\)，零计数项为 \\(2[0-(0-1)]=2\\)。",
+        "第二项为 \\(2[4\\log2-(4-2)]=8\\log2-4\\)，约 1.545。",
+        "残差符号由 \\(y_i-\\mu_i\\) 决定，第一项负，第二项正。总和为 \\(2+(8\\log2-4)\\)。"
+      ],
+      "method": "逐条代入 deviance 并先处理零计数的极限",
+      "choices": [
+        {
+          "text": "逐条代入 deviance 并先处理零计数的极限",
+          "correct": true
+        },
+        {
+          "text": "看到 log 0 就删除该观测",
+          "correct": false
+        },
+        {
+          "text": "对两个非负贡献都取正残差",
+          "correct": false
+        }
+      ],
+      "reason": "单项为 \\(D_i=2[y_i\\log(y_i/\\mu_i)-(y_i-\\mu_i)]\\)。因 \\(y\\log y\\to0\\)，零计数项为 \\(2[0-(0-1)]=2\\)。 第二项为 \\(2[4\\log2-(4-2)]=8\\log2-4\\)，约 1.545。"
+    },
+    {
+      "week": "final",
+      "id": "sta313-final-11",
+      "title": "衡量一个特征的重要性",
+      "source": "Final Review III · 改编",
+      "question": "In one OOB sample, a classifier makes 9 errors out of 60. After permuting a single feature it makes 15. Compute the error increase and explain how it differs from impurity importance.",
+      "answer": "未标准化错误率增加 0.10。它衡量预测依赖程度，不能直接推出因果关系。",
+      "steps": [
+        "原错误率 \\(9/60=0.15\\)，打乱该特征后为 \\(15/60=0.25\\)。同一批样本消除了两个分母不同的问题。",
+        "变化为 \\(0.25-0.15=0.10\\)，即错误率增加 10 个百分点。实际森林按各树汇总，有的软件会再做标准化。",
+        "Gini 重要性累计训练分裂带来的加权不纯度下降。若两个特征高度相关，打乱一个后另一个仍能提供信息，置换影响可能偏小。"
+      ],
+      "method": "在同一批 OOB 观测上比较打乱特征前后的错误率",
+      "choices": [
+        {
+          "text": "在同一批 OOB 观测上比较打乱特征前后的错误率",
+          "correct": true
+        },
+        {
+          "text": "把打乱后的错误率直接当作下降幅度",
+          "correct": false
+        },
+        {
+          "text": "从错误率的变化反推出 Gini 降幅",
+          "correct": false
+        }
+      ],
+      "reason": "原错误率 \\(9/60=0.15\\)，打乱该特征后为 \\(15/60=0.25\\)。同一批样本消除了两个分母不同的问题。 变化为 \\(0.25-0.15=0.10\\)，即错误率增加 10 个百分点。实际森林按各树汇总，有的软件会再做标准化。"
     }
   ],
   "strategies": [
@@ -1175,8 +2321,33 @@
     "w4-1",
     "w4-4",
     "w2-2",
-    "w4-3"
+    "w4-3",
+    "sta313-5-1",
+    "sta313-5-2",
+    "sta313-5-3",
+    "sta313-6-1",
+    "sta313-6-2",
+    "sta313-6-3",
+    "sta313-6-4",
+    "sta313-6-5",
+    "sta313-7-1",
+    "sta313-7-2",
+    "sta313-7-3",
+    "sta313-8-1",
+    "sta313-8-2",
+    "sta313-8-3",
+    "sta313-final-1",
+    "sta313-final-2",
+    "sta313-final-3",
+    "sta313-final-4",
+    "sta313-final-5",
+    "sta313-final-6",
+    "sta313-final-7",
+    "sta313-final-8",
+    "sta313-final-9",
+    "sta313-final-10",
+    "sta313-final-11"
   ],
-  "weekNote": "Week 1–4 按现有四讲的主题顺序整理，不代表已核实的官方日历；大纲 Course Schedule 为 N/A。Class 4 的二元估计与拟合评估并入 Week 3。",
-  "sourceNote": "依据你提供的 STA313 回归/指数族/二元与多项 Logistic 课件、Class 1–4、Regression practice 与 Diabetes Example 整理。保留课件符号，使用中文题型讲解并展开推导；补充计算例题已注明。Diabetes 数值采用清理后的392行版本。"
+  "weekNote": "Week 1–4 沿用原主题。后续按 Class 6、Final Review I–III 与期末题型整理，新增数值例题为自编练习。",
+  "sourceNote": "原课程内容沿用 Week 1–4。新增题型依据 Class 6、Final Review I–III、Binary Logistic Practice 和 2024 期末复习文件整理。文件内原卷标为 STA312，核密度与指数族列为跨课补充练习，数值例题均按考点改编。"
 }
